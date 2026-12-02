@@ -186,9 +186,10 @@
 
     <rect class="card" x="640" y="886" width="280" height="186" rx="6"/>
     <text class="big" x="658" y="926">No loose thinking</text>
-    <text class="bi" x="658" y="958">Seven habits in every task: decompose,</text>
-    <text class="bi" x="658" y="980">find the gap, shape, build, prove,</text>
-    <text class="bi" x="658" y="1002">hand off, ask. Written into outputs.</text>
+    <text class="bi" x="658" y="958">Nine habits in every task: decompose,</text>
+    <text class="bi" x="658" y="980">find the gap, go up an order, shape,</text>
+    <text class="bi" x="658" y="1002">expose early, build, prove, hand off,</text>
+    <text class="bi" x="658" y="1024">ask. Written into outputs.</text>
     <text class="mono agent" x="658" y="1050">think-*</text>
 
     <rect class="card" x="40" y="1092" width="280" height="186" rx="6"/>
@@ -228,9 +229,9 @@
 
   <!-- 数字 -->
   <rect class="card" x="620" y="1330" width="300" height="134" rx="6"/>
-  <text class="num" x="650" y="1376">27</text><text class="s" x="696" y="1374">skills</text>
+  <text class="num" x="650" y="1376">29</text><text class="s" x="696" y="1374">skills</text>
   <text class="num" x="790" y="1376">13</text><text class="s" x="836" y="1374">steps</text>
-  <text class="num" x="650" y="1432">7</text><text class="s" x="676" y="1430">thinking models</text>
+  <text class="num" x="650" y="1432">9</text><text class="s" x="676" y="1430">thinking models</text>
   <text class="num" x="790" y="1432">7</text><text class="s" x="816" y="1430">hosts</text>
   <text class="s" x="650" y="1452">Claude Code · Codex · Cursor · Copilot · Kimi …</text>
 </svg>

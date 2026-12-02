@@ -83,6 +83,8 @@ description: 教人用 pqw-skills：讲这条流的心智模型、哲学与协�
 | --- | --- |
 | 类型检查与 lint 命令 | `slice-closeout` |
 | 改动成员的合入检查（与项目合入检查同口径、只限改动成员、含全部测试层；没有写「无」，项目的合入检查本身在一程末尾跑一次） | `slice-closeout` |
+| 基线失败清单怎样取（在一个提交上为一组用例文件出机读失败清单的命令与报告位置，例如 vitest 的 `--reporter=json --outputFile=<路径>`，`test-diff.mjs` 读它；没填由代理按项目的测试命令自己拼） | `spec-and-plan` 的第 0 片、`context-pack`、`slice-closeout` |
+| 影响面怎样算到用例文件（从改动的文件算出会被改坏的用例文件，含别的成员里的端到端；例如 `vitest related`、项目的依赖图工具；没填由代理读调用方与导入方推） | `context-pack`、`slice-closeout` |
 | 结构读数的覆盖率文件、范围与带位线（工具自带，`--lcov`、`--scope`、`--cc`、`--crap`） | `slice-closeout` |
 | 差分变异的范围与点名文件（工具自带，`--scope`、`--files`；修复轮 `--base` 取上一轮收口头；由 Stryker 执行，只支持 vitest 项目；多包仓库按成员 `--project`，用例导入构建产物的成员加 `--build-command`） | `slice-closeout` |
 | 项目合入检查已按整程改动跑结构读数与差分变异时的命令（没有写「无」，一程全量读数由本流跑） | `slice-closeout` |
@@ -99,7 +101,7 @@ description: 教人用 pqw-skills：讲这条流的心智模型、哲学与协�
 | 交接信息包与路线图放哪（一个会话走完或退回到文件时；没填放项目 tmp 下本程目录的 `handoff.md` 与 `roadmap.md`） | `pass-the-baton` |
 | 不做与推迟的记录放哪（没填写在需求单里） | `candid-friend`、`requirement-and-invariants` |
 
-接入节之外，项目把 pqw-skills 发行的[常驻卡片](../single-session-dev-flow/resident-card.md)原样放进自己的常驻入口文件，例如根 AGENTS.md：分隔线以下的部分，两句总纲，七个思维模型各一句，诤友一句，每句末尾是技能名。常驻入口文件每个会话都读，小修、原型这些不走流的工作也看得到它们。升级 pqw-skills 之后重新同步这一段。项目不手写第二份，自己的品味写在卡片之外，不重讲这几个模型的做法。
+接入节之外，项目把 pqw-skills 发行的[常驻卡片](../single-session-dev-flow/resident-card.md)原样放进自己的常驻入口文件，例如根 AGENTS.md：分隔线以下的部分，一个前提，两句总纲，九个思维模型各一句，诤友一句，每句末尾是技能名。常驻入口文件每个会话都读，小修、原型这些不走流的工作也看得到它们。升级 pqw-skills 之后重新同步这一段。项目不手写第二份，自己的品味写在卡片之外，不重讲这几个模型的做法。
 
 项目要跟着 pqw-skills 改的只有三样：上表的槽位名、交接信息包的节名、常驻卡片。它们合起来是接入约定，列在仓库的 `design/consumer-contract.json`，带一个整数 `version`。项目只钉这个 `version`：它不变的发行版直接换用，不必改项目自己的文件；它涨了，才回来改接入节、工单模板或卡片。
 

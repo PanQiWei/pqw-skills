@@ -9,13 +9,13 @@ const keyOf = (row) => (row === "交接期" ? "h" : /^(\d+) /.exec(row)?.[1]);
 
 const ZH = {
   file: "map.svg",
-  aria: "pqw-skills 技能集全景：流程轴十三个环节与中间的交接期，思维轴七个模型，一个诤友，以及入口、教学、写作技能与自带脚本",
-  title: "技能集全景：27 个技能，两条轴",
+  aria: "pqw-skills 技能集全景：流程轴十三个环节与中间的交接期，思维轴九个模型，一个诤友，以及入口、教学、写作技能与自带脚本",
+  title: "技能集全景：29 个技能，两条轴",
   sub: "横着是流程：现在走到哪一步。竖着是想法：这一步怎么想。交点是它们相遇的地方。",
-  flow: "流程轴", flowN: "13 个环节", think: "思维轴", thinkN: "7 个模型", countX: 96,
+  flow: "流程轴", flowN: "13 个环节", think: "思维轴", thinkN: "9 个模型", countX: 96,
   define: "定义期 · 你主导", deliver: "交付期 · agent 自主",
   steps: [["需求", "不变式"], ["领域", "影响"], ["调研", "复用"], ["形式化", "守护"], ["细化", "设计"], ["正式", "落盘"], ["plan", ""], ["前置", "消熵"], ["派发", ""], ["定期", "回看"], ["切片", "收口"], ["向人", "汇报"], ["清理", ""]],
-  short: { "think-orthogonal": "拆", "think-ought-vs-is": "找差异", "think-model-first": "定形", "think-right-then-well": "建", "think-evidence": "证", "think-closed-loop": "转手", "think-unknowns": "问", "candid-friend": "对人" },
+  short: { "think-orthogonal": "拆", "think-ought-vs-is": "找差异", "think-higher-order": "升维", "think-model-first": "定形", "think-expose-early": "早暴露", "think-right-then-well": "建", "think-evidence": "证", "think-closed-loop": "转手", "think-unknowns": "问", "candid-friend": "对人" },
   legend: [[212, "这一步的产出本身就是它"], [405, "模板里给它留了空位"], [592, "在要用到它的那一步有一句指路"], [830, "交接期"]],
   stepsTitle: "13 个环节与交接期，各回答一个问题",
   stage: { badge: "交", question: "一程怎样交出去，怎样收回来" },
@@ -26,34 +26,34 @@ const ZH = {
     ["给你的项目", [["resident-card", "常驻卡片，原样放进项目入口文件"], ["接入点", "一张表填你项目的命令与位置"]]],
   ],
   toolsTitle: "自带的脚本", toolsSub: "直接 node 跑，结果确定，不靠模型判断", toolsSubX: 170,
-  tools: ["核计划与交接包的结构", "找一个改动的消费者", "核派发简报", "哨兵取工作树事实", "结构读数", "差分变异", "生成网页汇报件", "给 demo 追加一段", "列出并清理中间产物"],
+  tools: ["核计划与交接包的结构", "找一个改动的消费者", "核派发简报", "哨兵取工作树事实", "结构读数", "差分变异", "生成网页汇报件", "给 demo 追加一段", "列出并清理中间产物", "算测试报告的差"],
   font: '"TsangerJinKai02", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Charter, Georgia, serif',
 };
 const EN = {
   file: "map-en.svg",
-  aria: "pqw-skills at a glance: thirteen steps and the handoff phase on the flow axis, seven models on the thinking axis, one candid friend, plus the entry, teaching and writing skills and the bundled scripts",
-  title: "The whole set: 27 skills, two axes",
+  aria: "pqw-skills at a glance: thirteen steps and the handoff phase on the flow axis, nine models on the thinking axis, one candid friend, plus the entry, teaching and writing skills and the bundled scripts",
+  title: "The whole set: 29 skills, two axes",
   sub: "Across: the flow, where you are. Down: the thinking, how to do this step. Dots mark where they meet.",
-  flow: "FLOW", flowN: "13 steps", think: "THINKING", thinkN: "7 models", countX: 126,
+  flow: "FLOW", flowN: "13 steps", think: "THINKING", thinkN: "9 models", countX: 126,
   define: "Definition · you lead", deliver: "Delivery · agent runs it",
   steps: [["Need &amp;", "invariants"], ["Domain", "impact"], ["Research", "&amp; reuse"], ["Formal", "guard"], ["Detailed", "design"], ["Docs", "landing"], ["Plan", ""], ["Context", "pack"], ["Delegate", ""], ["Timed", "review"], ["Slice", "closeout"], ["Report", "to human"], ["Cleanup", ""]],
-  short: { "think-orthogonal": "Decompose", "think-ought-vs-is": "Find the gap", "think-model-first": "Shape", "think-right-then-well": "Build", "think-evidence": "Prove", "think-closed-loop": "Hand off", "think-unknowns": "Ask", "candid-friend": "To the human" },
+  short: { "think-orthogonal": "Decompose", "think-ought-vs-is": "Find the gap", "think-higher-order": "Higher order", "think-model-first": "Shape", "think-expose-early": "Expose early", "think-right-then-well": "Build", "think-evidence": "Prove", "think-closed-loop": "Hand off", "think-unknowns": "Ask", "candid-friend": "To the human" },
   legend: [[212, "the step's output is the model"], [420, "a slot in the template"], [592, "a pointer line at the step"], [830, "handoff phase"]],
   stepsTitle: "13 steps and the handoff phase, one question each",
   stage: { badge: "H", question: "How a run is passed and taken back" },
-  questions: ["What users get; what must always hold", "Which domains change; where borders go", "Is something ready to reuse", "Which properties tests cannot guard", "Objects, relations, storage shapes", "Which outputs are constraints; who owns them", "Which slices, in which order", "What to know before starting", "Do it yourself, or delegate", "Any drift, looping or context rot", "Were the promises kept", "How a human gets it in ten minutes", "What to clean; what awaits review"],
+  questions: ["What users get; what must always hold", "Domains affected; where borders go", "Is something ready to reuse", "Which properties tests cannot guard", "Objects, relations, storage shapes", "Which outputs are constraints; who owns them", "Which slices, in which order", "What to know before starting", "Do it yourself, or delegate", "Any drift, looping or context rot", "Were the promises kept", "How a human gets it in ten minutes", "What to clean; what awaits review"],
   boxes: [
     ["Entry and teaching", [["pqw-mode", "Top entry: scenario, models, skill"], ["single-session-dev-flow", "Flow entry: who qualifies, order, handoff"], ["teach-pqw-skills", "Teaches people how to use the flow"]]],
     ["Writing", [["clear-writing", "Clear writing for docs and prompts"], ["write-agents-md", "How to write and govern AGENTS.md"]]],
     ["For your project", [["resident-card", "A resident card for your entry file"], ["access points", "One table: your commands and paths"]]],
   ],
   toolsTitle: "Bundled scripts", toolsSub: "run with node; deterministic, no model judgment", toolsSubX: 212,
-  tools: ["Checks plan and pack", "Finds a change's consumers", "Checks a delegation brief", "Sentinel's worktree facts", "Structure metrics", "Differential mutation", "Builds the web report", "Appends a demo section", "Lists and cleans leftovers"],
+  tools: ["Checks plan and pack", "Finds a change's consumers", "Checks a delegation brief", "Sentinel's worktree facts", "Structure metrics", "Differential mutation", "Builds the web report", "Appends a demo section", "Lists and cleans leftovers", "Diffs test reports"],
   font: 'Charter, "Iowan Old Style", Georgia, "Times New Roman", serif',
 };
 
 const stepSkills = ["requirement-and-invariants", "domain-impact-analysis", "tech-research-and-reuse", "formal-guard", "detailed-domain-design", "formal-docs-landing", "spec-and-plan", "context-pack", "delegate-brief", "one-lesson-rule", "slice-closeout", "progress-artifacts", "cleanup"];
-const toolNames = ["check-plan", "consumers", "check-brief", "sentinel", "metrics", "mutation", "build-report", "demo-append", "cleanup"];
+const toolNames = ["check-plan", "consumers", "check-brief", "sentinel", "metrics", "mutation", "build-report", "demo-append", "cleanup", "test-diff"];
 
 function build(T) {
   const W = 960, X0 = 204, CW = 55;
@@ -168,7 +168,7 @@ function build(T) {
       p(`<text class="s" x="${x + 16}" y="${y + 69 + i * 40}">${d}</text>`);
     });
   });
-  y += 48 + 80 + 44;
+  y += 48 + Math.max(...T.boxes.map(([, lines]) => lines.length)) * 40 + 44;
 
   p(`<text class="h2" x="40" y="${y + 6}">${T.toolsTitle}</text>`);
   p(`<text class="s" x="${T.toolsSubX}" y="${y + 6}">${T.toolsSub}</text>`);
@@ -179,7 +179,7 @@ function build(T) {
     p(`<text class="mono agent" x="${x + 12}" y="${ty + 20}">${name}</text>`);
     p(`<text class="s" x="${x + 118}" y="${ty + 20}">${T.tools[i]}</text>`);
   });
-  y += 3 * 38 + 14;
+  y += Math.ceil(toolNames.length / 3) * 38 + 14;
 
   const H = y + 10;
   const style = `

@@ -1,6 +1,6 @@
 # pqw-skills
 
-Hand a long run to your agent, and trust it: you set the boundaries together, hand off one run at a time, the agent delivers in slices, and you come back to verify. 27 agent skills for Claude Code, Codex, Cursor and other coding agents.
+Hand a long run to your agent, and trust it: you set the boundaries together, hand off one run at a time, the agent delivers in slices, and you come back to verify. 29 agent skills for Claude Code, Codex, Cursor and other coding agents.
 
 ```bash
 claude plugin marketplace add PanQiWei/pqw-skills
@@ -10,8 +10,8 @@ claude plugin install pqw-skills@pqw
 For Codex, Cursor, Kimi Code, DSH, Copilot and Gemini, see [Install](#install). After the install, ask "how do I use this flow" and the agent teaches you. For everyday work, start your prompt with `/pqw-mode`.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.32.0-informational.svg)](./CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-27-success.svg)](#skills)
+[![Version](https://img.shields.io/badge/version-0.33.0-informational.svg)](./CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-29-success.svg)](#skills)
 [![skills.sh](https://skills.sh/b/PanQiWei/pqw-skills)](https://skills.sh/PanQiWei/pqw-skills)
 [![Hosts](https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Kimi%20Code%20%7C%20DSH%20%7C%20Copilot%20%7C%20Gemini-8A2BE2.svg)](#install)
 [![Language](https://img.shields.io/badge/lang-%E4%B8%AD%E6%96%87%20%7C%20English-lightgrey.svg)](./README.md)
@@ -71,7 +71,7 @@ The premise, the two lines and one sentence for each model are compressed into a
 
 ## What is in the set
 
-![The whole set: 27 skills on two axes. Across is the flow axis with 13 steps: six definition steps that you lead, a handoff phase between them, and seven delivery steps that the agent runs. Down is the thinking axis with seven models: decompose, find the gap, shape, build, prove, hand off, ask, plus one candid friend that speaks to the human. Marks show at which step each model appears. Below are the question each of the 13 steps and the handoff phase answers, the entry and teaching skills, the writing skills, the resident card for your project, and nine bundled scripts.](./assets/map-en.svg)
+![The whole set: 29 skills on two axes. Across is the flow axis with 13 steps: six definition steps that you lead, a handoff phase between them, and seven delivery steps that the agent runs. Down is the thinking axis with nine models: decompose, find the gap, go up an order, shape, expose early, build, prove, hand off, ask, plus one candid friend that speaks to the human. Marks show at which step each model appears. Below are the question each of the 13 steps and the handoff phase answers, the entry and teaching skills, the writing skills, the resident card for your project, and ten bundled scripts.](./assets/map-en.svg)
 
 The repository is flat: one top entry skill, one flow entry skill, 13 stage skills, one handoff-phase skill, nine cross-cutting thinking-model skills, one candid-friend skill, plus the teaching and writing skills. Stages with custom methods have their text here. Stages that already have a mature method reference skills from pstack, ub-mode and mattpocock/skills instead of copying them.
 
@@ -109,11 +109,11 @@ The two figures above are the whole picture. Open the details below for what eac
 
 | Step | Skill | What it does | References |
 | --- | --- | --- | --- |
-| 7 | [spec-and-plan](./skills/spec-and-plan/SKILL.md) | Two moments: the spec (goal, boundary, acceptance criteria) is written at commit time in the handoff phase; the plan is written at the start of delivery, starting from the slice outline and cutting the run into ordered slices; ships both templates and `check-plan.mjs` (checks the structure of plan, spec and handoff pack; the pack can come from standard input) | to-spec, to-tickets (read from the installed path), sharpen |
+| 7 | [spec-and-plan](./skills/spec-and-plan/SKILL.md) | Two moments: the spec (goal, boundary, acceptance criteria) is written at commit time in the handoff phase; the plan is written at the start of delivery, starting from the slice outline and cutting the run into ordered slices; ships both templates and `check-plan.mjs` (checks the structure of plan, spec and handoff pack; the pack can come from standard input; `--ledger` lists the evidence-ledger rows to rerun) | to-spec, to-tickets (read from the installed path), sharpen |
 | 8 | [context-pack](./skills/context-pack/SKILL.md) | Before the run, assemble the context pack and do detailed design plus technical verification of the key parts; before each slice, build the kickoff pack: context delta, technical design and verification, refined execution plan, milestone todo list | architect, prototype, principle-guard-the-context-window, recall |
 | 9 | [delegate-brief](./skills/delegate-brief/SKILL.md) | Doing it yourself is the default. Two criteria decide whether to delegate: how much context you cannot write down the work needs, and whether its intermediate work is large and thrown away after; then pass the delegation gate. When delegating, supply goal, boundary, a spec file and context pack, cap what the subagent reads, pick the tier by the kind of work and do not use the top tier as a subagent; raw results go into a file and the report is short and points to it; one page on what the tokens cost; anti-cheating acceptance, escalation, merge-back. Ships `check-brief.mjs` | poteto-mode, swarm, principle-separate-before-serializing-shared-state |
 | 10 | [one-lesson-rule](./skills/one-lesson-rule/SKILL.md) | A cheap, read-only sentinel subagent stays in the background holding the spec and plan; every 45 minutes it wakes itself, gathers working-tree facts, judges the six questions (drift, circling, context decay, subagent health, stale documents, implementation more complex than the essence) and sends a message of at most ten lines; the main agent acts on it at the next pause; subagent health is checked every 30 minutes | recall, show-me-your-work |
-| 11 | [slice-closeout](./skills/slice-closeout/SKILL.md) | Six closeout steps per slice: type check and lint, check against spec and invariants, structure metrics and differential mutation on key positions only, remove AI slop, prove it works; one full pass over the whole run's changes after the last slice; deterministic acceptance, no adversarial review. Ships `metrics.mjs` (cyclomatic, cognitive complexity and CRAP of changed functions) and `mutation.mjs` (hotspot differential mutation with a time budget and guaranteed restore), a language-independent model plus a TypeScript adapter | code-review, deslop, unslop, principle-prove-it-works, typescript-best-practices, ub-mode |
+| 11 | [slice-closeout](./skills/slice-closeout/SKILL.md) | Six closeout steps per slice: type check and lint, check against spec and invariants, structure metrics and differential mutation on key positions only, remove AI slop, prove it works; one full pass over the whole run's changes after the last slice; deterministic acceptance, no adversarial review. Ships `metrics.mjs` (cyclomatic, cognitive complexity and CRAP of changed functions), `mutation.mjs` (hotspot differential mutation with a time budget and guaranteed restore) and `test-diff.mjs` (diffs the failure sets of two test reports, so new reds are judged against the baseline), a language-independent model plus a TypeScript adapter | code-review, deslop, unslop, principle-prove-it-works, typescript-best-practices, ub-mode |
 | 12 | [progress-artifacts](./skills/progress-artifacts/SKILL.md) | Keep the human at the top with disposable artifacts: architecture diagrams, UML, quick demos, stored under the OS temp directory; ships a directory script, `build-report.mjs` for a single-file HTML report, a demo skeleton and `demo-append.mjs` | ketchup, prototype |
 | 13 | [cleanup](./skills/cleanup/SKILL.md) | After each slice, remove intermediate products the next slice does not need; after the run, clean everything; one judgment only, keep or delete, no packing; ships a cleanup script and a delivery statement | none |
 

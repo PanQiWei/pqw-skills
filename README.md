@@ -1,6 +1,6 @@
 # pqw-skills
 
-把一程长活，放心交给 agent：你和它先把边界定清，一次交出一程，它按切片自主交付，你回来验收。给 Claude Code、Codex、Cursor 等 coding agent 的 27 个技能。
+把一程长活，放心交给 agent：你和它先把边界定清，一次交出一程，它按切片自主交付，你回来验收。给 Claude Code、Codex、Cursor 等 coding agent 的 29 个技能。
 
 ```bash
 claude plugin marketplace add PanQiWei/pqw-skills
@@ -10,8 +10,8 @@ claude plugin install pqw-skills@pqw
 Codex、Cursor、Kimi Code、DSH、Copilot、Gemini 的装法见[安装](#安装)。装好后问一句「这套流怎么用」，它会教你；日常做事在提示前点名 `/pqw-mode`。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.32.0-informational.svg)](./CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-27-success.svg)](#技能)
+[![Version](https://img.shields.io/badge/version-0.33.0-informational.svg)](./CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-29-success.svg)](#技能)
 [![skills.sh](https://skills.sh/b/PanQiWei/pqw-skills)](https://skills.sh/PanQiWei/pqw-skills)
 [![Hosts](https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Kimi%20Code%20%7C%20DSH%20%7C%20Copilot%20%7C%20Gemini-8A2BE2.svg)](#安装)
 [![Language](https://img.shields.io/badge/lang-%E4%B8%AD%E6%96%87%20%7C%20English-lightgrey.svg)](./README_EN.md)
@@ -69,7 +69,7 @@ Codex、Cursor、Kimi Code、DSH、Copilot、Gemini 的装法见[安装](#安装
 
 ## 有哪些东西
 
-![技能集全景：27 个技能，两条轴。横着是流程轴的 13 个环节，定义期六步由你主导，中间一段交接期，交付期七步由 agent 自主。竖着是思维轴的七个模型：拆、找差异、定形、建、证、转手、问，加一个对人直言的诤友。交点标出每个想法在哪一步出现。下面列出 13 个环节与交接期各回答的问题、入口与教学、写作技能、给项目的常驻卡片，以及九个自带脚本。](./assets/map.svg)
+![技能集全景：29 个技能，两条轴。横着是流程轴的 13 个环节，定义期六步由你主导，中间一段交接期，交付期七步由 agent 自主。竖着是思维轴的九个模型：拆、找差异、升维、定形、早暴露、建、证、转手、问，加一个对人直言的诤友。交点标出每个想法在哪一步出现。下面列出 13 个环节与交接期各回答的问题、入口与教学、写作技能、给项目的常驻卡片，以及十个自带脚本。](./assets/map.svg)
 
 仓库是扁平的：一个总入口技能，一个流的入口技能，13 个环节技能，一个交接期的阶段技能，九个横切的思维模型技能，一个诤友技能，加教学与写作技能。自定义的环节正文在这里，已有成熟做法的环节直接引用 pstack、ub-mode、mattpocock 的技能，不复制它们的正文。
 
@@ -107,11 +107,11 @@ Codex、Cursor、Kimi Code、DSH、Copilot、Gemini 的装法见[安装](#安装
 
 | 环节 | 技能 | 做什么 | 引用 |
 | --- | --- | --- | --- |
-| 7 | [spec-and-plan](./skills/spec-and-plan/SKILL.md) | 两个时机：交接期定约时写 spec，定目标、边界、验收标准；交付期开头写 plan，从切片大纲起步切成有序切片；自带两份模板与 `check-plan.mjs`（核 plan、spec 与交接信息包的结构，包可以从标准输入读） | to-spec、to-tickets（读安装路径）、sharpen |
+| 7 | [spec-and-plan](./skills/spec-and-plan/SKILL.md) | 两个时机：交接期定约时写 spec，定目标、边界、验收标准；交付期开头写 plan，从切片大纲起步切成有序切片；自带两份模板与 `check-plan.mjs`（核 plan、spec 与交接信息包的结构，包可以从标准输入读；`--ledger` 列出证据账里要重跑的行） | to-spec、to-tickets（读安装路径）、sharpen |
 | 8 | [context-pack](./skills/context-pack/SKILL.md) | 整程开工前整理上下文包并做关键环节的细化设计与技术验证；每切片前做开工包：上下文增量、技术设计与验证、细化推进方案、里程碑待办清单 | architect、prototype、principle-guard-the-context-window、recall |
 | 9 | [delegate-brief](./skills/delegate-brief/SKILL.md) | 主代理自己做是默认：先按两个判据（做对它用到多少说不出来的上下文、中间过程是不是又大又用完就扔）定自己做还是派，再过派发门；派时给齐目标、边界、规格文件、信息包，框住读量，档位按活定、顶档不当子代理；原始结果写进文件，报告限行带指针；一页讲钱是怎么花的；验收防作弊、升级、合回。自带 `check-brief.mjs` | poteto-mode、swarm、principle-separate-before-serializing-shared-state |
 | 10 | [one-lesson-rule](./skills/one-lesson-rule/SKILL.md) | 便宜档的只读哨兵子代理常驻后台，持有 spec 与 plan，每 45 分钟自己醒来取工作树事实、判六问、发十行以内的消息；主代理在停顿点处置；子代理每 30 分钟看一次健康度 | recall、show-me-your-work |
-| 11 | [slice-closeout](./skills/slice-closeout/SKILL.md) | 每切片收口六步：类型检查与 lint、对照 spec 与不变式、结构读数与差分变异（只打关键位置）、去 AI slop、证明可用；全部切片收口后整程全量读数一次；确定性验收，不做对抗性评审。自带 `metrics.mjs`（改动函数的圈复杂度、认知复杂度、CRAP）与 `mutation.mjs`（热点差分变异，带预算与还原），与语言无关的模型加 TypeScript 适配器 | code-review、deslop、unslop、principle-prove-it-works、typescript-best-practices、ub-mode |
+| 11 | [slice-closeout](./skills/slice-closeout/SKILL.md) | 每切片收口六步：类型检查与 lint、对照 spec 与不变式、结构读数与差分变异（只打关键位置）、去 AI slop、证明可用；全部切片收口后整程全量读数一次；确定性验收，不做对抗性评审。自带 `metrics.mjs`（改动函数的圈复杂度、认知复杂度、CRAP）、`mutation.mjs`（热点差分变异，带预算与还原）与 `test-diff.mjs`（两份测试报告的失败集合做差，对着基线判新增的红），与语言无关的模型加 TypeScript 适配器 | code-review、deslop、unslop、principle-prove-it-works、typescript-best-practices、ub-mode |
 | 12 | [progress-artifacts](./skills/progress-artifacts/SKILL.md) | 用架构图、UML、快速 demo 等用完即弃的汇报件让人留在高层，放系统临时目录；自带目录脚本、`build-report.mjs` 网页汇报件生成器、demo 骨架与 `demo-append.mjs` | ketchup、prototype |
 | 13 | [cleanup](./skills/cleanup/SKILL.md) | 每切片清一次不必留给下一切片的中间产物；一程交付后全盘清理；只判断还要不要，不要的直接删；自带清理脚本与交付声明 | 无 |
 
