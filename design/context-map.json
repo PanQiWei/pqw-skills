@@ -185,23 +185,44 @@
       "cells": {
         "think-ought-vs-is": { "kind": "主", "files": ["skills/requirement-and-invariants/SKILL.md"] },
         "think-orthogonal": { "kind": "行", "files": ["skills/requirement-and-invariants/SKILL.md"] },
-        "think-unknowns": { "kind": "行", "files": ["skills/requirement-and-invariants/SKILL.md"] }
+        "think-unknowns": { "kind": "行", "files": ["skills/requirement-and-invariants/SKILL.md"] },
+        "think-higher-order": { "kind": "行", "files": ["skills/requirement-and-invariants/SKILL.md"] },
+        "think-expose-early": {
+          "kind": "空",
+          "files": ["skills/requirement-and-invariants/SKILL.md"],
+          "slots": { "skills/requirement-and-invariants/requirement-template.md": ["最便宜能守住的层"] }
+        }
       }
     },
     {
       "row": "2 领域影响",
       "cells": {
         "think-ought-vs-is": { "kind": "行", "files": ["skills/domain-impact-analysis/SKILL.md"] },
-        "think-orthogonal": { "kind": "主", "files": ["skills/domain-impact-analysis/SKILL.md"] }
+        "think-orthogonal": { "kind": "主", "files": ["skills/domain-impact-analysis/SKILL.md"] },
+        "think-higher-order": { "kind": "行", "files": ["skills/domain-impact-analysis/SKILL.md"] },
+        "think-expose-early": { "kind": "行", "files": ["skills/domain-impact-analysis/SKILL.md"] }
       }
     },
-    { "row": "3 调研与复用", "cells": { "think-ought-vs-is": { "kind": "主", "files": ["skills/tech-research-and-reuse/SKILL.md"] } } },
+    {
+      "row": "3 调研与复用",
+      "cells": {
+        "think-ought-vs-is": { "kind": "主", "files": ["skills/tech-research-and-reuse/SKILL.md"] },
+        "think-higher-order": { "kind": "行", "files": ["skills/tech-research-and-reuse/SKILL.md"] },
+        "think-expose-early": { "kind": "行", "files": ["skills/tech-research-and-reuse/SKILL.md"] }
+      }
+    },
     {
       "row": "4 形式化守护",
       "cells": {
         "think-orthogonal": { "kind": "行", "files": ["skills/formal-guard/SKILL.md"] },
         "think-model-first": { "kind": "主", "files": ["skills/formal-guard/SKILL.md"] },
-        "think-evidence": { "kind": "主", "files": ["skills/formal-guard/SKILL.md"] }
+        "think-evidence": { "kind": "主", "files": ["skills/formal-guard/SKILL.md"] },
+        "think-higher-order": { "kind": "行", "files": ["skills/formal-guard/SKILL.md"] },
+        "think-expose-early": {
+          "kind": "空",
+          "files": ["skills/formal-guard/SKILL.md"],
+          "slots": { "skills/formal-guard/formal-trigger-template.md": ["落成什么检查、在哪一层"] }
+        }
       }
     },
     {
@@ -215,7 +236,13 @@
         "think-orthogonal": { "kind": "行", "files": ["skills/detailed-domain-design/SKILL.md"] },
         "think-model-first": { "kind": "主", "files": ["skills/detailed-domain-design/SKILL.md"] },
         "think-evidence": { "kind": "行", "files": ["skills/detailed-domain-design/SKILL.md"] },
-        "think-closed-loop": { "kind": "行", "files": ["skills/detailed-domain-design/SKILL.md"] }
+        "think-closed-loop": { "kind": "行", "files": ["skills/detailed-domain-design/SKILL.md"] },
+        "think-higher-order": { "kind": "行", "files": ["skills/detailed-domain-design/SKILL.md"] },
+        "think-expose-early": {
+          "kind": "空",
+          "files": ["skills/detailed-domain-design/SKILL.md"],
+          "slots": { "skills/detailed-domain-design/design-template.md": ["## 旧行为对应表", "## 代价模型", "## 性质测试设计"] }
+        }
       }
     },
     { "row": "6 正式落盘", "cells": { "think-closed-loop": { "kind": "行", "files": ["skills/formal-docs-landing/SKILL.md"] } } },
@@ -224,6 +251,8 @@
       "cells": {
         "think-ought-vs-is": { "kind": "行", "files": ["skills/spec-and-plan/SKILL.md"] },
         "think-evidence": { "kind": "主", "files": ["skills/spec-and-plan/SKILL.md"] },
+        "think-expose-early": { "kind": "主", "files": ["skills/spec-and-plan/SKILL.md", "skills/pass-the-baton/SKILL.md"] },
+        "think-higher-order": { "kind": "行", "files": ["skills/pass-the-baton/SKILL.md"] },
         "think-closed-loop": {
           "kind": "行",
           "files": ["skills/single-session-dev-flow/SKILL.md", "skills/pass-the-baton/SKILL.md", "skills/pass-the-baton/handoff-pack-template.md", "skills/candid-friend/SKILL.md", "skills/candid-friend/run-size.md"]
@@ -237,7 +266,8 @@
           "kind": "空",
           "files": ["skills/spec-and-plan/SKILL.md"],
           "slots": { "skills/spec-and-plan/plan-template.md": ["- 切片的轴："] }
-        }
+        },
+        "think-expose-early": { "kind": "空", "slots": { "skills/spec-and-plan/plan-template.md": ["### 00：基线与推翻假设", "## 证据账"] } }
       }
     },
     {
@@ -269,7 +299,15 @@
           }
         },
         "think-closed-loop": { "kind": "行", "files": ["skills/context-pack/SKILL.md"] },
-        "think-unknowns": { "kind": "行", "files": ["skills/context-pack/SKILL.md"] }
+        "think-unknowns": { "kind": "行", "files": ["skills/context-pack/SKILL.md"] },
+        "think-expose-early": {
+          "kind": "空",
+          "files": ["skills/context-pack/SKILL.md"],
+          "slots": {
+            "skills/context-pack/slice-kickoff-template.md": ["  - 先建的检查：", "  - 影响面慢测："],
+            "skills/spec-and-plan/plan-template.md": ["  - 先建的检查：", "  - 影响面慢测："]
+          }
+        }
       }
     },
     {
@@ -282,7 +320,12 @@
         },
         "think-evidence": { "kind": "主", "files": ["skills/delegate-brief/SKILL.md"] },
         "think-closed-loop": { "kind": "主", "files": ["skills/delegate-brief/SKILL.md"] },
-        "think-unknowns": { "kind": "行", "files": ["skills/delegate-brief/SKILL.md"] }
+        "think-unknowns": { "kind": "行", "files": ["skills/delegate-brief/SKILL.md"] },
+        "think-expose-early": {
+          "kind": "空",
+          "files": ["skills/delegate-brief/SKILL.md"],
+          "slots": { "skills/delegate-brief/brief-template.md": ["  - 分支与预测："] }
+        }
       }
     },
     {
@@ -297,7 +340,9 @@
           "files": ["skills/one-lesson-rule/SKILL.md", "skills/one-lesson-rule/review-record-template.md", "skills/delegate-brief/sentinel-brief-template.md"]
         },
         "think-evidence": { "kind": "主", "files": ["skills/one-lesson-rule/SKILL.md"] },
-        "think-closed-loop": { "kind": "主", "files": ["skills/one-lesson-rule/SKILL.md"] }
+        "think-closed-loop": { "kind": "主", "files": ["skills/one-lesson-rule/SKILL.md"] },
+        "think-higher-order": { "kind": "行", "files": ["skills/one-lesson-rule/SKILL.md"] },
+        "think-expose-early": { "kind": "行", "files": ["skills/one-lesson-rule/SKILL.md"] }
       }
     },
     {
@@ -305,7 +350,9 @@
       "cells": {
         "think-ought-vs-is": { "kind": "行", "files": ["skills/slice-closeout/SKILL.md"] },
         "think-right-then-well": { "kind": "主", "files": ["skills/slice-closeout/SKILL.md", "skills/slice-closeout/closeout-checklist.md"] },
-        "think-evidence": { "kind": "主", "files": ["skills/slice-closeout/SKILL.md"] }
+        "think-evidence": { "kind": "主", "files": ["skills/slice-closeout/SKILL.md"] },
+        "think-higher-order": { "kind": "行", "files": ["skills/slice-closeout/SKILL.md"] },
+        "think-expose-early": { "kind": "行", "files": ["skills/slice-closeout/SKILL.md"] }
       }
     },
     {
@@ -315,7 +362,13 @@
         "think-closed-loop": { "kind": "行", "files": ["skills/progress-artifacts/SKILL.md"] }
       }
     },
-    { "row": "13 清理", "cells": { "think-unknowns": { "kind": "空", "slots": { "skills/cleanup/checklist-template.md": ["- [ ] 自己定的读法："] } } } },
+    {
+      "row": "13 清理",
+      "cells": {
+        "think-unknowns": { "kind": "空", "slots": { "skills/cleanup/checklist-template.md": ["- [ ] 自己定的读法："] } },
+        "think-higher-order": { "kind": "空", "files": ["skills/cleanup/SKILL.md"], "slots": { "skills/cleanup/checklist-template.md": ["- [ ] 反复出现的类："] } }
+      }
+    },
     {
       "row": "压缩之后",
       "cells": {

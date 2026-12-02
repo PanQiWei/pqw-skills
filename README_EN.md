@@ -143,20 +143,20 @@ The two axes cross into the context map below. "Own" means the stage's output is
 
 | Stage | `think-orthogonal` | `think-ought-vs-is` | `think-higher-order` | `think-model-first` | `think-expose-early` | `think-right-then-well` | `think-evidence` | `think-closed-loop` | `think-unknowns` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 Requirements and invariants | Line | Own |  |  |  |  |  |  | Line |
-| 2 Domain impact | Own | Line |  |  |  |  |  |  |  |
-| 3 Research and reuse |  | Own |  |  |  |  |  |  |  |
-| 4 Formal guard | Line |  |  | Own |  |  | Own |  |  |
-| 5 Detailed design | Line | Slot |  | Own |  |  | Line | Line |  |
+| 1 Requirements and invariants | Line | Own | Line |  | Slot |  |  |  | Line |
+| 2 Domain impact | Own | Line | Line |  | Line |  |  |  |  |
+| 3 Research and reuse |  | Own | Line |  | Line |  |  |  |  |
+| 4 Formal guard | Line |  | Line | Own | Slot |  | Own |  |  |
+| 5 Detailed design | Line | Slot | Line | Own | Slot |  | Line | Line |  |
 | 6 Formal docs |  |  |  |  |  |  |  | Line |  |
-| Handoff phase |  | Line |  |  |  |  | Own | Line |  |
-| 7 Plan | Slot |  |  |  |  |  |  |  |  |
-| 8 Slice kickoff pack | Line | Slot |  | Slot |  | Slot |  | Line | Line |
-| 9 Delegation |  | Slot |  |  |  |  | Own | Own | Line |
-| 10 Sentinel review |  | Line |  |  |  | Line | Own | Own |  |
-| 11 Slice closeout |  | Line |  |  |  | Own | Own |  |  |
+| Handoff phase |  | Line | Line |  | Own |  | Own | Line |  |
+| 7 Plan | Slot |  |  |  | Slot |  |  |  |  |
+| 8 Slice kickoff pack | Line | Slot |  | Slot | Slot | Slot |  | Line | Line |
+| 9 Delegation |  | Slot |  |  | Slot |  | Own | Own | Line |
+| 10 Sentinel review |  | Line | Line |  | Line | Line | Own | Own |  |
+| 11 Slice closeout |  | Line | Line |  | Line | Own | Own |  |  |
 | 12 Reporting |  | Own |  |  |  |  |  | Line |  |
-| 13 Cleanup |  |  |  |  |  |  |  |  | Slot |
+| 13 Cleanup |  |  | Slot |  |  |  |  |  | Slot |
 | After compaction | Slot | Slot | Slot | Slot | Slot | Slot | Slot | Slot | Slot |
 
 When you connect your own project, copy the [resident card](./skills/single-session-dev-flow/resident-card.md) verbatim into the project's always-loaded entry file, for example the root AGENTS.md (the part below the separator): the premise and the two governing lines, then one sentence for each of the nine thinking models and one for the candid friend, each ending with the skill name. Sessions that do not run this flow then see them too. Re-sync that block after each upgrade; the project does not write a second copy by hand. The wording is in `teach-pqw-skills`, under connecting your own project.
