@@ -3,7 +3,7 @@
 // 正文是这一节里「### 细节」之前的部分，末尾加一行指向完整记录的链接。退出 0 成功，1 没有这一节，2 用法错误。
 //   node scripts/release-notes.mjs 0.24.1 --title   打印标题
 //   node scripts/release-notes.mjs 0.24.1           打印正文
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -52,4 +52,4 @@ function main() {
   console.log(`${summary(section)}\n\n完整记录见 [CHANGELOG](${home}/blob/v${version}/CHANGELOG.md)。`);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) main();
