@@ -27,7 +27,7 @@ description: 教人用 pqw-skills：讲这条流的心智模型、哲学与协�
 
 先读 [心智模型与哲学](mental-models.md) 再讲。它按这几个问题组织：这条流在解决什么、为什么分两期一区、人的注意力为什么要抽离、你的验收产能是瓶颈、为什么验收是确定性的、为什么默认不派子代理、为什么要定时回看、三级与圈外、两条轴：流程与思维、为什么不走缩水版；最后一节「AI 主导研发交付的心智」十条，给他设计项目自己的合入检查、分支与人审规则时用。回答时只取他问到的那一两条。
 
-问到「代理该怎么想」「这套流的品味是什么」时，读心智模型页的「两条轴：流程与思维」一节。流程轴是 13 个环节，回答走到哪一步；思维轴是七个思维模型技能，回答这一步怎么想：`think-orthogonal`（拆）、`think-ought-vs-is`（找差异）、`think-model-first`（定形）、`think-right-then-well`（建）、`think-evidence`（证）、`think-closed-loop`（转手）、`think-unknowns`（问）。人可以直接点名它们，例如 `/think-ought-vs-is`。
+问到「代理该怎么想」「这套流的品味是什么」时，读心智模型页的「两条轴：流程与思维」一节。流程轴是 13 个环节，回答走到哪一步；思维轴是九个思维模型技能，回答这一步怎么想：`think-orthogonal`（拆）、`think-ought-vs-is`（找差异）、`think-higher-order`（升维）、`think-model-first`（定形）、`think-expose-early`（早暴露）、`think-right-then-well`（建）、`think-evidence`（证）、`think-closed-loop`（转手）、`think-unknowns`（问）。人可以直接点名它们，例如 `/think-ought-vs-is`。
 
 问到「代理为什么质疑我」「它为什么让我分程」时，讲 `candid-friend`（诤友）：别的技能防代理的失败，它防人的失败。代理看到需求没有使用证据、一程大过他验得完的量、他离开前交接缺项、上一程没验就要交下一程，会用四行说一次：提醒、依据、建议、你可以。他定了，代理就照做，不打折扣，不在后面反复提。道理在心智模型页的「你的验收产能是瓶颈」。看到人这一侧的风险就说一次：提醒、依据、建议、选择。做法加载技能 `candid-friend`。
 

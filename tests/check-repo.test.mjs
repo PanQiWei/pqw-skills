@@ -124,7 +124,7 @@ test("上下文地图：README 的矩阵表照地图生成，地图改了一格�
   try {
     editMap(dir, (_, cell) => { cell("12 汇报", "think-ought-vs-is").kind = "行"; });
     const got = mapReported(dir);
-    assert.ok(got.includes("README.md 的思维模型矩阵缺一行「| 12 汇报 |  | 行 |  |  |  | 行 |  |」：照 design/context-map.json 改"), got.join("\n"));
+    assert.ok(got.includes("README.md 的思维模型矩阵缺一行「| 12 汇报 |  | 行 |  |  |  |  |  | 行 |  |」：照 design/context-map.json 改"), got.join("\n"));
   } finally { dispose(dir); }
 });
 
@@ -330,7 +330,25 @@ test("连通性：一个发行技能没有被别的技能目录点名，报出�
 
 const SPINE_CHECK = "[总纲]";
 const spineReported = (dir) => reported(run(dir), SPINE_CHECK);
-const LESS = "**少即是多。** 少的是范围与产出，不是验证：差异之外不做，同一个结构只设计一次，能自己做的不转手。管拆、找差异、转手。";
+const LIVE_MAP = JSON.parse(readFileSync(join(REPO_ROOT, "design", "context-map.json"), "utf8"));
+const LESS = LIVE_MAP.spine.lines[0].line;
+const PREMISE_CHECK = "[前提]";
+const premiseReported = (dir) => reported(run(dir), PREMISE_CHECK);
+const PREMISE = LIVE_MAP.premise.line;
+
+test("前提：仓库本身不报；登记的入口文件少了前提或改了一个字，报是哪个文件；地图没有 premise 也报", () => {
+  const dir = copyRepo();
+  try {
+    assert.deepEqual(premiseReported(dir), []);
+    for (const file of LIVE_MAP.premise.files) {
+      edit(dir, file, PREMISE, PREMISE.replace("你正相反", "你差不多"));
+      assert.deepEqual(premiseReported(dir), [`${file} 缺前提「${PREMISE.slice(0, 20)}……」：照 design/context-map.json 的 premise 原样放`]);
+      edit(dir, file, PREMISE.replace("你正相反", "你差不多"), PREMISE);
+    }
+    editMap(dir, (map) => { delete map.premise; });
+    assert.deepEqual(premiseReported(dir), ["design/context-map.json 没有 premise：全部模型共用的前提无处可核"]);
+  } finally { dispose(dir); }
+});
 
 test("总纲：仓库本身不报；登记的入口文件少了一句总纲，报是哪个文件、哪一句", () => {
   const dir = copyRepo();

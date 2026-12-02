@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "slots": [
     "类型检查与 lint 命令",
     "改动成员的合入检查",
@@ -31,5 +31,5 @@
     "只有人能定的待决",
     "四问"
   ],
-  "residentCardSha256": "ff9c5ebe856d17ea128afa3ef4d5f3c15031e0af554eecfdd789d37b5d8d58af"
+  "residentCardSha256": "61b71137062653001e65e64b0437237574aee368038fe51351076779d778533f"
 }

@@ -389,7 +389,13 @@ function checkNamedByOthers() {
     if (!files.some(({ file, text }) => !file.startsWith(own) && text.includes(`\`${skill}\``))) fail(LINK_CHECK, `skills/${skill} 没有被别的技能点名：从别的技能走不到它`);
   }
 }
-/** 两句总纲管着七个模型：每个模型恰好归一句；登记的入口文件含这两句，一字不差，代理从哪个入口进来读到的都是同一套。 */
+/** 一个前提管着全部模型：人的做法为什么对人划算、对代理不划算。登记的入口文件含这一段，一字不差，代理从哪个入口进来读到的都是同一个前提。 */
+const PREMISE_CHECK = "前提";
+function checkPremise(map) {
+  if (!map.premise?.line) return fail(PREMISE_CHECK, `${rel(CONTEXT_MAP)} 没有 premise：全部模型共用的前提无处可核`);
+  for (const file of map.premise.files ?? []) if (!hasText(file, map.premise.line)) fail(PREMISE_CHECK, `${file} 缺前提「${map.premise.line.slice(0, 20)}……」：照 ${rel(CONTEXT_MAP)} 的 premise 原样放`);
+}
+/** 两句总纲管着全部模型：每个模型恰好归一句；登记的入口文件含这两句，一字不差，代理从哪个入口进来读到的都是同一套。 */
 const SPINE_CHECK = "总纲";
 function checkSpine(map) {
   if (!map.spine?.lines?.length) return fail(SPINE_CHECK, `${rel(CONTEXT_MAP)} 没有 spine：两句总纲无处可核`);
@@ -409,6 +415,7 @@ function checkConnectivity() {
   checkFlow(map);
   checkUp(map);
   checkNamedByOthers();
+  checkPremise(map);
   checkSpine(map);
 }
 checkConnectivity();
