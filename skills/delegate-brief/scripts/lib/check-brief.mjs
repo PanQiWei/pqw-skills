@@ -1,7 +1,8 @@
 // 核一份派发简报：模板的九节齐、目标节有角色行；评审者与验收者的简报要有「允许的动作」「不做的事」两小节，
 // 对抗式的要求（找新反例、挑战设计、自写探针）只能写在「不做的事」里当禁令。只核结构与措辞，不核内容好坏。
 // 新模板另有三栏：规格文件（文件要存在）、读量上限、报告行数上限（要有行数）。三栏有任一栏的是新模板，按缺陷核；
-// 一栏都没有的是旧模板，只给提示。节名与栏名都与 ../brief-template.md 是同一份契约，用例把两处钉在一起。
+// 一栏都没有的是旧模板，只给提示。诊断类与优化类的简报（闭包的候选差异填了）要写分支与预测；没有这一行的旧模板只提示。
+// 节名与栏名都与 ../brief-template.md 是同一份契约，用例把两处钉在一起。
 import { existsSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 
@@ -75,6 +76,25 @@ function fieldDefects(lines, baseDirs) {
   });
 }
 
+/** 诊断类与优化类的闭包：候选差异填了（不空、不是占位、不是「不适用」）的简报是诊断类，要写分支与预测，一次运行分开全部候选。 */
+const closureItem = (lines, name) => {
+  const i = lines.findIndex((l) => l.startsWith(`  - ${name}：`));
+  return i < 0 ? null : { i, value: lines[i].slice(name.length + 5).trim() };
+};
+const isDiagnosis = (lines) => {
+  const c = closureItem(lines, "候选差异");
+  return c !== null && !unfilled(c.value) && !c.value.startsWith("不适用");
+};
+const NO_PREDICTION = "诊断类与优化类的闭包填了候选差异，「分支与预测：」没写：写读出的「分支 × 条件」表，每个候选成立时这次运行会看到什么，一次运行给全部候选打点";
+const PREDICTION_HINT = "诊断类与优化类的闭包没有「分支与预测：」一行，按旧模板核，只提示、不报缺陷。照简报模板加上这一行：每个候选成立时这次运行会看到什么，一次运行分开全部候选";
+
+/** 诊断类简报的分支与预测：有这一行就要填；没有这一行的旧模板见 briefHints。 */
+function predictionDefects(lines) {
+  if (!isDiagnosis(lines)) return [];
+  const p = closureItem(lines, "分支与预测");
+  return p !== null && unfilled(p.value) ? [{ line: p.i + 1, message: NO_PREDICTION }] : [];
+}
+
 /**
  * 返回缺陷列表 [{ line, message }]，line 1 起，取不到时为 null。
  * baseDirs 是规格文件为相对路径时依次找的目录，缺省只找当前目录；命令面另加简报所在的目录。
@@ -82,11 +102,14 @@ function fieldDefects(lines, baseDirs) {
 export function checkBrief(text, { baseDirs = [process.cwd()] } = {}) {
   const lines = text.split("\n");
   const role = /^- 角色：(.+)$/m.exec(text)?.[1];
-  return [...structureDefects(lines, role), ...adversarialDefects(lines), ...fieldDefects(lines, baseDirs)];
+  return [...structureDefects(lines, role), ...adversarialDefects(lines), ...fieldDefects(lines, baseDirs), ...predictionDefects(lines)];
 }
 
-/** 提示：不算缺陷、不改退出码。三栏一栏都没有的旧模板简报给一条，已有的简报不因模板升级而无故变红。 */
+/** 提示：不算缺陷、不改退出码。三栏一栏都没有的旧模板简报给一条；诊断类简报没有分支与预测一行的给一条。已有的简报不因模板升级而无故变红。 */
 export function briefHints(text) {
   const lines = text.split("\n");
-  return BRIEF_FIELDS.every((name) => fieldOf(lines, name) === null) ? [{ line: null, message: OLD_TEMPLATE_HINT }] : [];
+  return [
+    ...(BRIEF_FIELDS.every((name) => fieldOf(lines, name) === null) ? [{ line: null, message: OLD_TEMPLATE_HINT }] : []),
+    ...(isDiagnosis(lines) && closureItem(lines, "分支与预测") === null ? [{ line: null, message: PREDICTION_HINT }] : []),
+  ];
 }

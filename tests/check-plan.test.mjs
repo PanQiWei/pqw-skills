@@ -2,10 +2,10 @@
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { checkFiles, checkHandoff, checkPlan, checkSpec, handoffHints, hintFiles, planHints, sections, HANDOFF_ETA_PREFIX, HANDOFF_SECTIONS, KICKOFF_FIELDS, MODEL_SKILLS, MODELS_LINE_PREFIX, OUTLINE_TABLE_HEADER, PLAN_SECTIONS, TOKEN_COLUMN, SPEC_SECTIONS, WINDOW_LINE_PREFIX, WINDOW_RE } from "../skills/spec-and-plan/scripts/lib/check-plan.mjs";
+import { checkFiles, checkHandoff, checkPlan, checkSpec, handoffHints, hintFiles, planHints, sections, ledgerRows, staleLedger, EXPOSE_FIELDS, LEDGER_TABLE_HEADER, RISK_LINE_PREFIX, RISK_TABLE_HEADER, HANDOFF_ETA_PREFIX, HANDOFF_SECTIONS, KICKOFF_FIELDS, MODEL_SKILLS, MODELS_LINE_PREFIX, OUTLINE_TABLE_HEADER, PLAN_SECTIONS, TOKEN_COLUMN, SPEC_SECTIONS, WINDOW_LINE_PREFIX, WINDOW_RE } from "../skills/spec-and-plan/scripts/lib/check-plan.mjs";
 
 const SCRIPT = new URL("../skills/spec-and-plan/scripts/check-plan.mjs", import.meta.url).pathname;
 const TEMPLATE = new URL("../skills/spec-and-plan/plan-template.md", import.meta.url).pathname;
@@ -61,6 +61,8 @@ const GOOD_PLAN = `# 示例 交付计划（revision 1）
 
 ## 切片
 
+第 0 片：不需要：示例只有两片，没有会晚翻车的假设。
+
 ### 01：第一片
 
 - **交付：** 一句。
@@ -88,6 +90,13 @@ const GOOD_PLAN = `# 示例 交付计划（revision 1）
 - [ ] 做好一轮：
 - [ ] 改动成员的合入检查：
 - [ ] 提交
+
+## 证据账
+
+| 验收 | 检查 | 基线 | 最近一次记录（运行、提交、结果、原件哈希） | 依赖的路径 |
+| --- | --- | --- | --- | --- |
+| C1 | \`npm test\` | 红 | 2026-11-08T09:00Z · 0123abc · 绿 | \`src/a.ts\` |
+| C2 | \`npm test\` | 红 | 无 | \`src/b/\`、\`src/c.ts\` |
 
 ## 圈外发现
 
@@ -255,20 +264,27 @@ test("收口缺「做好一轮」报缺陷，行号指向那片的「**收口**�
 
 /** 交接信息包模板实例化：起点填一个提交号，人的验收窗口与预计收尾填时刻，切片大纲填一片，四问的占位换成答案。 */
 const OUTLINE_ROW = "| 01 | 第一片 | C1 | 跑一次 demo | 10 | 2 小时 |";
+const CRITERION = "- [ ] 第一条。检查：`npm test`。基线：红";
+const RISK_ROW = "| 代价线性 | 一程全量读数 | 计数探针 | 00 |";
 const GOOD_HANDOFF = readFileSync(HANDOFF_TEMPLATE, "utf8").split("\n---\n").slice(1).join("\n---\n")
   .replace("- 起点：<分支>@<完整提交号>", "- 起点：main@0123abc").replace(/？<>$/gm, "？答。")
   .replace("回来 <UTC 时刻>", "回来 2026-11-08T18:00Z").replace("- 预计收尾：<UTC 时刻>", "- 预计收尾：2026-11-08T12:00Z")
-  .replace("| 01 | <> | <> | <> | <> | <> |", OUTLINE_ROW);
+  .replace("| 01 | <> | <> | <> | <> | <> |", OUTLINE_ROW)
+  .replace(/^- \[ \] <可用命令或可观察结果核对的条目>。检查：<命令或文件>。基线：<[^\n]*>$/m, CRITERION)
+  .replace(/^\| <行为面盘全了[^\n]*$/m, RISK_ROW);
 const START_MESSAGE = "起点一行应为「- 起点：<分支>@<提交号>」，提交号至少 7 位十六进制；分支与提交号可各自带反引号，例如「- 起点：main@0123abc」";
 const WINDOW_FORMAT = "人的验收窗口一行格式错：应为「- 人的验收窗口：回来 <UTC 时刻> · 验收 <分钟数> 分钟（<人的原话>）」";
 const HANDOFF_ETA_FORMAT = "预计收尾一行格式错：应为「- 预计收尾：<UTC 时刻> · 依据：<切片大纲的预计用时之和>」";
 const OUTLINE_EMPTY = "切片大纲没有写：每片一行，写交付的行为、对应验收、人怎么验、验几分钟、预计做多久";
+const CHECK_UNFILLED = (n) => `验收标准第 ${n} 条的「检查：」没写：写用什么命令或文件核这一条`;
+const BASE_UNFILLED = (n) => `验收标准第 ${n} 条的「基线：」没写：写起点上它现在是什么，没量写「待量」`;
+const RISK_EMPTY = "会晚翻车的假设没有写：每条一行，写错了要到哪一步才发现、最早最便宜的推翻、排在哪片；真没有写一行「无」与理由";
 
 test("交接信息包：模板实例化后通过，把模板与核对器钉在一起；没填的模板报起点、切片大纲、窗口、预计收尾与四问", () => {
   assert.deepEqual(checkHandoff(GOOD_HANDOFF).map((d) => d.message), []);
   assert.deepEqual(handoffHints(GOOD_HANDOFF), [], "新模板没有提示");
   const raw = readFileSync(HANDOFF_TEMPLATE, "utf8").split("\n---\n").slice(1).join("\n---\n");
-  assert.deepEqual(checkHandoff(raw).map((d) => d.message), [OUTLINE_EMPTY, START_MESSAGE, WINDOW_FORMAT, HANDOFF_ETA_FORMAT, "四问第 1 条没有答案", "四问第 2 条没有答案", "四问第 3 条没有答案", "四问第 4 条没有答案"]);
+  assert.deepEqual(checkHandoff(raw).map((d) => d.message), [OUTLINE_EMPTY, START_MESSAGE, WINDOW_FORMAT, HANDOFF_ETA_FORMAT, CHECK_UNFILLED(1), BASE_UNFILLED(1), RISK_EMPTY, "四问第 1 条没有答案", "四问第 2 条没有答案", "四问第 3 条没有答案", "四问第 4 条没有答案"]);
   assert.ok(raw.split("\n").includes(OUTLINE_TABLE_HEADER), "模板的切片大纲带表头");
   assert.ok(raw.split("\n").some((l) => l.startsWith(HANDOFF_ETA_PREFIX)), "模板的起点与风险有预计收尾一行");
   const titles = sections(raw).map((s) => s.title).filter(Boolean);
@@ -663,4 +679,141 @@ test("0.20.0 模板的 plan：没有 token 一列、思维模型一行没有闭�
     assert.equal(text.status, 0, text.stdout);
     assert.ok(text.stdout.trimEnd().endsWith("check-plan：结构合模板，2 条提示"), text.stdout);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+/** 0.32.0 及以前模板的 plan：没有证据账，也没有第 0 片。 */
+const PLAN_032 = GOOD_PLAN.replace(/\n## 证据账\n[^]*?\n(?=## 圈外发现)/, "\n").replace("第 0 片：不需要：示例只有两片，没有会晚翻车的假设。\n\n", "");
+const LEDGER_HINT = "plan 没有「## 证据账」，按旧模板核，第 0 片、证据账与开工包的「先建的检查」「影响面慢测」只提示、不报缺陷。照 plan 模板在「## 切片」之后加证据账，切片从第 0 片起";
+const NO_SLICE_ZERO = "有证据账的新模板要有第 0 片：在切片表与切片节加「00：基线与推翻假设」；一程很小、没有要推翻的假设时，在「## 切片」里写一行「第 0 片：不需要：<理由>」";
+
+test("证据账与第 0 片：plan 模板里证据账的表头、第 0 片、开工包两行都在，核对器与模板是同一份契约", () => {
+  const template = readFileSync(TEMPLATE, "utf8");
+  assert.ok(template.split("\n").includes(LEDGER_TABLE_HEADER), "plan 模板的证据账带表头");
+  assert.ok(template.split("\n").some((l) => l.startsWith("| 00 |")), "plan 模板的切片表从 00 起");
+  for (const f of EXPOSE_FIELDS) assert.ok(KICKOFF_FIELDS.includes(f), `${f} 在开工包栏里`);
+  const titles = sections(instantiate(TEMPLATE)).map((s) => s.title).filter(Boolean);
+  assert.ok(titles.indexOf("证据账") > titles.indexOf("切片") && titles.indexOf("证据账") < titles.indexOf("圈外发现"), "证据账在切片与圈外发现之间");
+  assert.deepEqual(planHints(instantiate(TEMPLATE)).map((h) => h.message).filter((m) => m.includes("证据账")), [], "模板实例化后没有证据账的提示");
+});
+
+test("证据账新模板：缺表头报一处，行号指向证据账；没有第 0 片也没写不需要报一处；证据账放错位置报顺序", () => {
+  const ledgerAt = GOOD_PLAN.split("\n").indexOf("## 证据账") + 1;
+  assert.deepEqual(checkPlan(GOOD_PLAN.replace(LEDGER_TABLE_HEADER, "| 验收 | 检查 |")).map((d) => [d.line, d.message]), [[ledgerAt, `证据账缺表：表头「${LEDGER_TABLE_HEADER}」，每条验收标准一行`]]);
+  assert.deepEqual(checkPlan(GOOD_PLAN.replace("第 0 片：不需要：示例只有两片，没有会晚翻车的假设。\n\n", "")).map((d) => d.message), [NO_SLICE_ZERO]);
+  assert.deepEqual(checkPlan(GOOD_PLAN.replace("第 0 片：不需要：示例只有两片，没有会晚翻车的假设。", "第 0 片：不需要：")).map((d) => d.message), [NO_SLICE_ZERO], "不需要要写理由");
+  const withZero = GOOD_PLAN.replace("第 0 片：不需要：示例只有两片，没有会晚翻车的假设。\n\n", "### 00：基线\n\n- **交付这片的意义：** 对用户，同一份基线；对系统，先推翻假设。\n\n**开工包**\n\n**收口**\n\n- [x] 做好一轮：本片不需要\n- [x] 改动成员的合入检查：本片不需要：没有改代码\n\n")
+    .replace("| 01 | 第一片 | C1 | 已完成 0123abc |", "| 00 | 基线 | 无 | 已完成 0123abc |\n| 01 | 第一片 | C1 | 已完成 0123abc |");
+  assert.deepEqual(checkPlan(withZero), [], "有第 0 片就不报");
+  const moved = GOOD_PLAN.replace(/\n## 证据账\n([^]*?)\n(?=## 圈外发现)/, "\n").replace("## 顺序与并行", `## 证据账\n\n${LEDGER_TABLE_HEADER}\n| --- | --- | --- | --- | --- |\n\n## 顺序与并行`);
+  assert.ok(checkPlan(moved).some((d) => d.message === "节「## 圈外发现」应在「## 证据账」之后"), checkPlan(moved).map((d) => d.message).join("\n"));
+});
+
+test("开工包的两行：有证据账的新模板里，未收口且开工包已填的切片缺「先建的检查」「影响面慢测」各报一处；旧模板不报", () => {
+  const base = KICKOFF_FIELDS.filter((f) => !EXPOSE_FIELDS.includes(f));
+  assert.deepEqual(checkPlan(withPack(GOOD_PLAN, base)).map((d) => d.message), missing(EXPOSE_FIELDS));
+  assert.deepEqual(checkPlan(withPack(GOOD_PLAN, KICKOFF_FIELDS)), []);
+  assert.deepEqual(checkPlan(withPack(PLAN_032, base)), [], "没有证据账的旧模板只核原来六栏");
+});
+
+test("0.32.0 模板的 plan：没有证据账与第 0 片，不报新缺陷，只给一条提示；命令面照样退出 0", () => {
+  assert.deepEqual(checkPlan(PLAN_032), []);
+  const hints = planHints(PLAN_032);
+  assert.deepEqual(hints.map((h) => [h.line, h.message]), [[PLAN_032.split("\n").indexOf("## 切片") + 1, LEDGER_HINT]]);
+  assert.deepEqual(planHints(GOOD_PLAN), [], "有证据账的没有这条提示");
+  const dir = mkdtempSync(join(tmpdir(), "pqw-check-plan-"));
+  try {
+    writeFileSync(join(dir, "plan.md"), PLAN_032);
+    const text = run(["--plan", join(dir, "plan.md"), "--now", "2026-11-08T11:00Z"]);
+    assert.equal(text.status, 0, text.stdout);
+    assert.ok(text.stdout.trimEnd().endsWith("check-plan：结构合模板，1 条提示"), text.stdout);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("证据账对 spec：plan 与 spec 一起核时，spec 的每条验收在证据账里有一行；少的报在证据账一节；没有证据账的旧 plan 不核", () => {
+  const texts = { "p.md": GOOD_PLAN.replace(/\n\| C2 \|[^\n]*/, ""), "s.md": GOOD_SPEC, "old.md": PLAN_032 };
+  const read = (path) => texts[path];
+  assert.deepEqual(checkFiles({ plan: "p.md", spec: "s.md" }, read).map((d) => [d.file, d.line, d.message]), [["p.md", texts["p.md"].split("\n").indexOf("## 证据账") + 1, "证据账没有 C2 一行：每条验收标准一行，写检查、基线、最近一次记录与依赖的路径"]]);
+  assert.deepEqual(checkFiles({ plan: "old.md", spec: "s.md" }, read), []);
+  assert.deepEqual(checkFiles({ plan: "p.md" }, read), [], "不给 spec 不核");
+});
+
+test("ledgerRows 读出证据账每一行：编号、行号、提交号（记录里第一个 7 到 40 位十六进制）、依赖的路径（去反引号，按逗号与顿号分）；陈旧的判法交给传进来的取改动函数", () => {
+  const rows = ledgerRows(GOOD_PLAN);
+  const at = (id) => GOOD_PLAN.split("\n").findIndex((l) => l.startsWith(`| ${id} |`)) + 1;
+  assert.deepEqual(rows.map((r) => [r.id, r.line, r.commit, r.paths]), [["C1", at("C1"), "0123abc", ["src/a.ts"]], ["C2", at("C2"), null, ["src/b", "src/c.ts"]]]);
+  assert.deepEqual(ledgerRows(PLAN_032), null, "没有证据账返回 null");
+  const changed = (commit, paths) => (commit === "0123abc" && paths.includes("src/a.ts") ? { files: ["src/a.ts"] } : { files: [] });
+  assert.deepEqual(staleLedger(rows, changed).map((s) => [s.id, s.reason]), [["C1", "依赖的路径在 0123abc 之后变了：src/a.ts"], ["C2", "没有记录：还没跑过，或记录里没有提交号"]]);
+  assert.deepEqual(staleLedger(rows, () => ({ files: [] })).map((s) => s.id), ["C2"]);
+  assert.deepEqual(staleLedger(rows, () => ({ missing: true })).map((s) => s.reason), ["记录里的提交 0123abc 在仓库里找不到", "没有记录：还没跑过，或记录里没有提交号"]);
+  const noPaths = ledgerRows(GOOD_PLAN.replace("| `src/a.ts` |", "| <路径，逗号分隔> |"));
+  assert.equal(staleLedger(noPaths, () => ({ files: [] }))[0].reason, "没写依赖的路径：判不了陈旧，按陈旧算");
+  assert.deepEqual(ledgerRows(instantiate(TEMPLATE)).map((r) => r.id), ["C1"], "模板的占位行也读出来");
+});
+
+test("命令面 --ledger：在真实仓库里，依赖的路径在记录之后改了、新加了文件、记录的提交不存在、没有记录，各列一行，退出 1；都新鲜退出 0；没有证据账说一句退出 0；不给 --plan 是用法错误", () => {
+  const dir = mkdtempSync(join(tmpdir(), "pqw-ledger-"));
+  const git = (...args) => { const r = spawnSync("git", args, { cwd: dir, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
+  try {
+    git("init", "-q");
+    git("config", "user.email", "t@example.com");
+    git("config", "user.name", "t");
+    mkdirSync(join(dir, "src", "b"), { recursive: true });
+    writeFileSync(join(dir, "src", "a.ts"), "a\n");
+    writeFileSync(join(dir, "src", "b", "x.ts"), "x\n");
+    writeFileSync(join(dir, "src", "c.ts"), "c\n");
+    git("add", ".");
+    git("commit", "-q", "-m", "init");
+    const sha = git("rev-parse", "--short=10", "HEAD");
+    const ledger = (c1, c2) => GOOD_PLAN.replace("2026-11-08T09:00Z · 0123abc · 绿", c1).replace("| 红 | 无 |", `| 红 | ${c2} |`);
+    writeFileSync(join(dir, "plan.md"), ledger(`跑 1 · ${sha} · 绿`, `跑 1 · ${sha} · 绿`));
+    const fresh = run(["--plan", join(dir, "plan.md"), "--ledger", "--repo", dir]);
+    assert.equal(fresh.status, 0, fresh.stdout + fresh.stderr);
+    assert.match(fresh.stdout, /证据账：2 行都还新鲜/);
+    writeFileSync(join(dir, "src", "a.ts"), "a2\n");
+    writeFileSync(join(dir, "src", "b", "new.ts"), "n\n");
+    const stale = run(["--plan", join(dir, "plan.md"), "--ledger", "--repo", dir]);
+    assert.equal(stale.status, 1, stale.stdout + stale.stderr);
+    assert.match(stale.stdout, new RegExp(`plan\\.md:\\d+ C1 依赖的路径在 ${sha} 之后变了：src/a\\.ts`));
+    assert.match(stale.stdout, new RegExp(`plan\\.md:\\d+ C2 依赖的路径在 ${sha} 之后变了：src/b/new\\.ts`));
+    assert.match(stale.stdout, /证据账：2 行要重跑/);
+    writeFileSync(join(dir, "plan.md"), ledger(`跑 1 · deadbeef00 · 绿`, "无"));
+    const json = JSON.parse(run(["--plan", join(dir, "plan.md"), "--ledger", "--repo", dir, "--format", "json"]).stdout);
+    assert.deepEqual(Object.keys(json), ["ok", "ledger", "stale"]);
+    assert.deepEqual(json.stale.map((s) => [s.id, s.reason]), [["C1", "记录里的提交 deadbeef00 在仓库里找不到"], ["C2", "没有记录：还没跑过，或记录里没有提交号"]]);
+    writeFileSync(join(dir, "old.md"), PLAN_032);
+    const none = run(["--plan", join(dir, "old.md"), "--ledger", "--repo", dir]);
+    assert.equal(none.status, 0);
+    assert.match(none.stdout, /plan 没有「## 证据账」，不核/);
+    assert.equal(run(["--ledger", "--handoff", join(dir, "old.md")]).status, 2);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+const RISK_HINT = "「起点与风险」没有「- 会晚翻车的假设：」一行，按旧模板核，假设表与验收标准的检查、基线只提示、不报缺陷。照交接信息包模板加上这一行与它的表，验收标准每条写「检查：」「基线：」";
+
+test("交接信息包：模板里有假设一行与它的表头，验收标准带检查与基线，核对器与模板是同一份契约", () => {
+  const raw = readFileSync(HANDOFF_TEMPLATE, "utf8");
+  assert.ok(raw.split("\n").some((l) => l.startsWith(RISK_LINE_PREFIX)));
+  assert.ok(raw.split("\n").includes(RISK_TABLE_HEADER));
+  assert.ok(raw.split("\n").some((l) => /^- \[ \] .*检查：.*基线：/.test(l)));
+});
+
+test("交接信息包新模板：验收标准缺检查或基线、只写占位各报一处，行号指向那一条；基线写「待量」算写了；假设表缺表头或只有占位各报一处", () => {
+  const at = (text, line) => text.split("\n").indexOf(line) + 1;
+  const noCheck = GOOD_HANDOFF.replace(CRITERION, "- [ ] 第一条。基线：红");
+  assert.deepEqual(checkHandoff(noCheck).map((d) => [d.line, d.message]), [[at(noCheck, "- [ ] 第一条。基线：红"), CHECK_UNFILLED(1)]]);
+  const second = GOOD_HANDOFF.replace(CRITERION, `${CRITERION}\n- [ ] 第二条。检查：\`x\`。基线：<>`);
+  assert.deepEqual(checkHandoff(second).map((d) => d.message), [BASE_UNFILLED(2)]);
+  assert.deepEqual(checkHandoff(GOOD_HANDOFF.replace("基线：红", "基线：待量")), [], "待量算写了");
+  const startAt = GOOD_HANDOFF.split("\n").indexOf("## 起点与风险") + 1;
+  assert.deepEqual(checkHandoff(GOOD_HANDOFF.replace(RISK_TABLE_HEADER, "| 假设 | 推翻 |")).map((d) => [d.line, d.message]), [[startAt, `会晚翻车的假设缺表：表头「${RISK_TABLE_HEADER}」，每条一行，推翻它的切片排在最前`]]);
+  assert.deepEqual(checkHandoff(GOOD_HANDOFF.replace(RISK_ROW, "| <> | <> | <> | <> |")).map((d) => [d.line, d.message]), [[startAt, RISK_EMPTY]]);
+  assert.deepEqual(checkHandoff(GOOD_HANDOFF.replace(RISK_ROW, "| 无：一处局部修复 |  |  |  |")), [], "写「无」与理由算写了");
+});
+
+test("交接信息包 0.32.0 模板：没有假设一行，验收标准不带检查与基线也不报，只给一条提示", () => {
+  const old = GOOD_HANDOFF.replace(CRITERION, "- [ ] 第一条").split("\n").filter((l) => !l.startsWith(RISK_LINE_PREFIX)).join("\n").replace(`${RISK_TABLE_HEADER}\n| --- | --- | --- | --- |\n${RISK_ROW}\n`, "");
+  assert.deepEqual(checkHandoff(old), []);
+  assert.deepEqual(handoffHints(old).map((h) => [h.line, h.message]), [[old.split("\n").indexOf("## 起点与风险") + 1, RISK_HINT]]);
+  assert.deepEqual(handoffHints(GOOD_HANDOFF), []);
 });

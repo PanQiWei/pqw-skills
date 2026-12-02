@@ -119,3 +119,29 @@ test("0.20.0 模板的简报：三栏都没有时不报新缺陷，只给一条�
     assert.equal(rel.status, 0, "相对路径按简报所在目录也找：" + rel.stdout);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+/** 诊断类简报：闭包四行填好。 */
+const DIAG = (rest = {}) => {
+  const fields = { 应然: "这次测量只取决于被测代码", 实然: "用例带 5 秒墙钟时限", 候选差异: "甲：时限太紧；乙：锁没放", 分支与预测: "甲成立看到超时在 5 秒整，乙成立看到锁等待", ...rest };
+  return Object.entries(fields).reduce((t, [k, v]) => t.replace(new RegExp(`^  - ${k}：.*$`, "m"), v === null ? "" : `  - ${k}：${v}`), asRole("写者"));
+};
+const NO_PREDICTION = "诊断类与优化类的闭包填了候选差异，「分支与预测：」没写：写读出的「分支 × 条件」表，每个候选成立时这次运行会看到什么，一次运行给全部候选打点";
+const PREDICTION_HINT = "诊断类与优化类的闭包没有「分支与预测：」一行，按旧模板核，只提示、不报缺陷。照简报模板加上这一行：每个候选成立时这次运行会看到什么，一次运行分开全部候选";
+
+test("诊断类简报：候选差异填了，分支与预测没写或只写占位报一处，行号指向那一行；填了不报；闭包写不适用不核；模板里有这一行", () => {
+  assert.match(body(), /^ {2}- 分支与预测：/m, "简报模板的闭包有分支与预测一行");
+  assert.deepEqual(messages(DIAG()), []);
+  const empty = DIAG({ 分支与预测: "<读出的表>" });
+  assert.deepEqual(checkBrief(empty).map((d) => [d.line, d.message]), [[empty.split("\n").findIndex((l) => l.startsWith("  - 分支与预测：")) + 1, NO_PREDICTION]]);
+  assert.deepEqual(messages(DIAG({ 分支与预测: "" })), [NO_PREDICTION]);
+  assert.deepEqual(messages(DIAG({ 候选差异: "不适用", 分支与预测: "<>" })), [], "不是诊断类");
+  assert.deepEqual(messages(asRole("写者")), [], "照抄模板的占位不算诊断类");
+});
+
+test("0.32.0 模板的诊断类简报：没有分支与预测一行，不报缺陷，只给一条提示", () => {
+  const old = DIAG({ 分支与预测: null });
+  assert.deepEqual(messages(old), []);
+  assert.deepEqual(briefHints(old).map((h) => h.message), [PREDICTION_HINT]);
+  assert.deepEqual(briefHints(DIAG()), []);
+  assert.deepEqual(briefHints(asRole("写者")), [], "不是诊断类不提示");
+});

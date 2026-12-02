@@ -3,6 +3,9 @@
 // 圈外改动信号只给事实：上次唤醒以来的提交与未提交改动里，落在责任分级所有路径之外的文件。它可能是圈外做功，也可能是本程改动带出、还没补进 spec 的消费者，由哨兵与主代理判。
 // 文档陈旧信号：进度行 head 不是 HEAD、汇报件早于最近提交、切片收口了而汇报件没有在那之后生成、预计收尾已过、plan 连续两轮没改而有新提交、plan 结构不合模板（经 spec-and-plan 的 check-plan；它核不了时才由本脚本自己报处置断号）、维护表「最近更新」落后而最近提交改了该文档。
 // 超出验收窗口信号：预计收尾晚于 plan「人的验收窗口」一行写的回来时刻，人没有说过按一程做。
+// 证据账陈旧信号：经 check-plan --ledger，记录过的行依赖的路径在记录之后改了（含没提交的改动），或记录的提交找不到；没记录的行是还没做，不算。
+// 晚暴露信号：切片表里第 0 片还没收口，后面的切片已经开工或完成。
+// 重跑没写预测信号：上次唤醒以来新写的处置里有「重跑」「再跑」，没有「预测」。
 // 切片超预算信号：进行中的切片从哨兵第一次看到它进行中算起的墙钟分钟数，超过 plan「每个切片预算：」一句给它的分钟数。每轮在进度里写一行切片用时，预算读不出时照写。
 // 退出 0 正常；1 读不到 plan 或写不了汇报；2 用法错误。
 //
@@ -236,6 +239,29 @@ const checkStructure = (planText) => {
   }
 };
 
+/** 证据账陈旧：记录过的行依赖的路径在记录之后变了，或记录的提交找不到。没有证据账、找不到 check-plan 或它没给出结果都不报。 */
+const ledgerSignal = (repo) => {
+  if (!repo || !existsSync(checkPlanPath)) return [];
+  const r = spawnSync(process.execPath, [checkPlanPath, "--plan", planPath, "--ledger", "--repo", repo, "--format", "json"], { encoding: "utf8" });
+  let parsed;
+  try { parsed = JSON.parse(r.stdout); } catch { return []; }
+  const rows = parsed.stale.filter((s) => s.kind === "changed" || s.kind === "missing-commit");
+  return rows.length ? [`证据账陈旧：${rows.map((s) => `${s.id} ${s.reason}`).join("；")}；收尾时重跑这几行`] : [];
+};
+
+/** 晚暴露：第 0 片还没收口（不是已完成或跳过），后面的切片已经进行中、受阻或已完成。 */
+const lateExposure = (plan) => {
+  const zero = plan.slices.find((r) => r[0] === "00");
+  if (!zero || /^(已完成|跳过)/.test(zero[3] ?? "")) return [];
+  const started = plan.slices.filter((r) => r[0] !== "00" && /^(进行中|受阻|已完成)/.test(r[3] ?? ""));
+  return started.length ? [`晚暴露：第 0 片还没收口（${zero[3]}），后面的切片已经开工：${started.map((r) => `${r[0]} ${r[3]}`).join("、")}`] : [];
+};
+
+/** 重跑没写预测：编号大于上一轮处置条数的处置里写了重跑或再跑，没写预测。修完之后的复跑不算。 */
+const rerunSignals = (planText, seen) => [...planText.matchAll(/^处置 (\d+)（[^）]*）(.*)$/gm)]
+  .filter((m) => Number(m[1]) > seen && /重跑|再跑/.test(m[2]) && !/预测/.test(m[2]))
+  .map((m) => `重跑没写预测：处置 ${m[1]} 写了重跑，没写这次运行分开哪几个候选、每个候选成立时会看到什么`);
+
 /** 进度行写的 head 与当前 HEAD 不是同一个提交（互不为前缀）。 */
 const headSignal = (facts, head) => (facts.head && head && !facts.head.startsWith(head) && !head.startsWith(facts.head) ? [`文档陈旧：plan 进度行写的 head ${facts.head} 不是当前 HEAD ${head}`] : []);
 
@@ -431,6 +457,9 @@ const wake = (n) => {
   signals.push(...closeout.signals);
   const clock = sliceClock(planText, plan, prev, now);
   signals.push(...clock.signals);
+  signals.push(...ledgerSignal(repo));
+  signals.push(...lateExposure(plan));
+  signals.push(...rerunSignals(planText, prev?.dispositions ?? 0));
 
   const report = [
     `# 哨兵汇报 ${now.toISOString()}`,

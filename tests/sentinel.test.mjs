@@ -519,3 +519,46 @@ test("切片超预算：进行中的切片从第一次看到算起，每轮写�
     assert.deepEqual(Object.keys(JSON.parse(readFileSync(statePath, "utf8")).sliceSince), ["03"]);
   } finally { dispose(dir); }
 });
+
+const LEDGER = (c1) => `\n## 证据账\n\n| 验收 | 检查 | 基线 | 最近一次记录（运行、提交、结果、原件哈希） | 依赖的路径 |\n| --- | --- | --- | --- | --- |\n| C1 | \`npm test\` | 红 | ${c1} | \`src/a.ts\` |\n| C2 | \`npm test\` | 红 | 无 | \`src/b.ts\` |\n`;
+
+test("证据账陈旧：记录过的行依赖的路径在记录之后改了（含没提交的改动），报一条带编号与文件；没记录的行不报；没有证据账的 plan 不报", () => {
+  const dir = makeRepo({ "README.md": "x\n", ".gitignore": "tmp/\n", "src/a.ts": "a\n" });
+  const out = join(dir, "tmp/run-x/sentinel");
+  try {
+    const sha = git(dir, "rev-parse --short=10 HEAD").trim();
+    writeFiles(dir, { "tmp/run-x/plan.md": PLAN + LEDGER(`跑 1 · ${sha} · 绿`), "tmp/run-x/spec.md": SPEC("src/") });
+    assert.doesNotMatch(wake(dir, out), /^- 证据账陈旧/m, "记录之后没变；C2 没记录不算陈旧");
+    writeFiles(dir, { "src/a.ts": "a2\n" });
+    assert.match(wake(dir, out), new RegExp(`^- 证据账陈旧：C1 依赖的路径在 ${sha} 之后变了：src/a\\.ts；收尾时重跑这几行$`, "m"));
+    writeFiles(dir, { "tmp/run-x/plan.md": PLAN });
+    assert.doesNotMatch(wake(dir, out), /^- 证据账陈旧/m, "没有证据账");
+  } finally { dispose(dir); }
+});
+
+test("晚暴露：第 0 片还没收口，后面的切片已经开工或完成，报一条；第 0 片已完成、跳过或没有第 0 片都不报", () => {
+  const dir = makeRepo({ "README.md": "x\n", ".gitignore": "tmp/\n" });
+  const out = join(dir, "tmp/run-x/sentinel");
+  const plan = (status) => PLAN.replace("| 01 | a | C1 | 已完成 abc |", `| 00 | 基线与推翻假设 | 无 | ${status} |\n| 01 | a | C1 | 已完成 abc |`);
+  try {
+    writeFiles(dir, { "tmp/run-x/plan.md": plan("待做"), "tmp/run-x/spec.md": SPEC("src/") });
+    assert.match(wake(dir, out), /^- 晚暴露：第 0 片还没收口（待做），后面的切片已经开工：01 已完成 abc、02 进行中（x）$/m);
+    for (const status of ["已完成 abc", "跳过（一处小修）"]) {
+      writeFiles(dir, { "tmp/run-x/plan.md": plan(status) });
+      assert.doesNotMatch(wake(dir, out), /^- 晚暴露/m, status);
+    }
+    writeFiles(dir, { "tmp/run-x/plan.md": PLAN });
+    assert.doesNotMatch(wake(dir, out), /^- 晚暴露/m, "没有第 0 片");
+  } finally { dispose(dir); }
+});
+
+test("重跑没写预测：新的处置写了重跑或再跑、没写预测，报一条；写了预测的、复跑的、上一轮已经看过的不报", () => {
+  const dir = makeRepo({ "README.md": "x\n", ".gitignore": "tmp/\n" });
+  const out = join(dir, "tmp/run-x/sentinel");
+  try {
+    writeFiles(dir, { "tmp/run-x/plan.md": `${PLAN}\n处置 1（2026-11-08T09:00Z）：重跑整层，看是不是偶发。\n`, "tmp/run-x/spec.md": SPEC("src/") });
+    assert.match(wake(dir, out), /^- 重跑没写预测：处置 1 写了重跑，没写这次运行分开哪几个候选、每个候选成立时会看到什么$/m);
+    writeFiles(dir, { "tmp/run-x/plan.md": `${PLAN}\n处置 1（2026-11-08T09:00Z）：重跑整层，看是不是偶发。\n处置 2（2026-11-08T09:30Z）：修完复跑影响面。\n处置 3（2026-11-08T09:40Z）：再跑一次；预测：甲成立看到超时在 5 秒整，乙成立看到锁等待。\n` });
+    assert.doesNotMatch(wake(dir, out), /^- 重跑没写预测/m, "处置 1 上一轮看过；复跑与写了预测的不报");
+  } finally { dispose(dir); }
+});
