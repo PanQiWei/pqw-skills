@@ -2,6 +2,25 @@
 
 每一版一节，写法见 [DEVELOPMENT.md 的「发版」](./DEVELOPMENT.md#发版)。「细节」之前的部分就是 GitHub Release 的正文。
 
+## 0.34.0 · 合入前只定向补
+
+Agents now re-verify only what a change or a trunk advance can break: read the diff first, run the test files both sides touched, and stop re-running whole layers.
+
+**要你动手的：** 不用，直接升级。项目自己的合入说明里若写着「合并主干之后整跑」或「每个成员每一层都要有一条通过的记录」，照这一版改成按影响面。
+**接入约定：** version 4，没变。
+
+### 变了什么
+
+- **`slice-closeout` 一程收尾的次序**：会改代码的步骤在前，贵的检查在后。走查、读数与存活的处置先做完并提交，再跑项目的合入检查；原来写的是「先合主干头，再跑合入检查」。
+- **`slice-closeout` 合入检查的粒度**：自己改过的成员跑整层，只是被影响的成员算到用例文件；不再按「整层一次」。
+- **`slice-closeout` 新增「主干头前进了」**：没有冲突什么都不做，合入的流程自己会合；有冲突才合并，合并之后先读对方的差异，只跑两边都碰过的文件对应的用例。「主干头照常勤合」一句删掉。
+- **`slice-closeout` 差分变异的口径**：变异体只由这一轮跑的那组测试来杀。别的成员或别的测试层守着的代码不交给工具，按位点点名守它的用例来打；预测只报工具那一堆。
+- **`think-expose-early` 的「合入前」**：整层运行只在项目要求时跑；碰到「会不会坏」默认读差异，跑之前写得出「读差异为什么答不了」才跑。
+
+### 细节
+
+来自一程真实交付的复盘：一程最后一片用了约六个钟头，预算四个钟头。多出来的时间花在四处：合入检查排在了走查与读数之前，之后多出三条提交与一轮补跑；把 27 个自己没改过的成员整层跑了一遍；为一次没有冲突的主干前进合并并重跑了四十多分钟；差分变异之前没有先读工具只跑哪一层，预测错了一个量级。这一版只改正文，脚本没有动；按位点重核别层守着的变异体还没有做成脚本。
+
 ## 0.33.0 · 你不是人：早暴露与升维
 
 Agents now learn why human habits are wrong for them, expose late-failing assumptions at the cheapest layer first, and judge acceptance against a measured baseline instead of a full green run.
