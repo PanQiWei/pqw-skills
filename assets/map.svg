@@ -135,6 +135,7 @@
   <rect class="stripe" x="40" y="526" width="880" height="40" rx="6"/>
   <text class="h3 agent" x="52" y="544">证</text>
   <text class="mono mut" x="52" y="559">think-evidence</text>
+  <circle class="agentln" cx="231.5" cy="546" r="6"/>
   <circle class="agent" cx="396.5" cy="546" r="8"/>
   <circle class="agentln" cx="451.5" cy="546" r="6"/>
   <circle class="agent" cx="671.5" cy="546" r="8"/>
@@ -154,6 +155,7 @@
   <text class="h3 agent" x="52" y="624">问</text>
   <text class="mono mut" x="52" y="639">think-unknowns</text>
   <circle class="agentln" cx="231.5" cy="626" r="6"/>
+  <circle class="agentln" cx="451.5" cy="626" r="6"/>
   <circle class="agentln" cx="616.5" cy="626" r="6"/>
   <circle class="agentln" cx="671.5" cy="626" r="6"/>
   <rect class="agent" x="884.5" y="619" width="14" height="14" rx="3"/>

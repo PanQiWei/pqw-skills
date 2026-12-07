@@ -32,12 +32,18 @@ Admit a paragraph only when it has one of five jobs:
 |---|---|---|
 | **Mental model** | A durable way to see the system | Short projection of philosophy or architecture |
 | **Map** | Where concepts, ownership, code, or knowledge live | Minimal projection of the current topology |
-| **Taste** | A preferred direction when several designs could work | Traceable to design taste, an effective ADR, or stable design |
+| **Taste** | A preferred direction when several designs could work | Traceable to design taste or stable design |
 | **Red line** | A hard stop against a costly, cross-boundary error | Traceable to a normative owner |
 | **Trigger** | When and where to load more specific knowledge | Owned by the prompt as navigation; never copies the target's body |
 
 Move a paragraph out when it does not fit one of these jobs. Usefulness alone
 does not justify permanent prompt cost.
+
+The root prompt carries the project's context map, or points to it: the few
+diagrams that reduce the whole system, and one line per domain on what it is
+and what it is not. It is the fastest way for an agent to see the project.
+Keep it a projection of the architecture and the specs. When they change,
+change the map.
 
 ## Decide What Deserves Residency
 
@@ -53,8 +59,9 @@ Default these elsewhere:
 
 | Content | Better home |
 |---|---|
-| Domain meaning, exact fields, invariants, current architecture | The owning design/spec/contract |
-| Why a consequential decision was made | ADR |
+| Domain meaning, invariants, current architecture | The owning architecture, spec, glossary, or formal model |
+| Exact fields, signatures, types, and behavior the code already states | The source code itself, with no parallel comment or doc |
+| Why a consequential decision was made | The conclusion goes to the owning spec as a principle. The reasoning stays in process material and version history |
 | Reusable task procedure or judgment method | Skill |
 | Commands and contributor mechanics | Developer guide or command help |
 | Deterministic naming/import/generated-file checks | Script, lint, or CI |

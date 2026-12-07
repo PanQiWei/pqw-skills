@@ -44,7 +44,7 @@ pqw-skills/
     ├── domain-impact-analysis/       impact-template.md
     ├── tech-research-and-reuse/      reuse-template.md
     ├── formal-guard/                 formal-trigger-template.md
-    ├── detailed-domain-design/       design-template.md
+    ├── detailed-domain-design/       design-template.md、domain-challenge.md（领域挑战：建模之前拿用户旅程挑战现有模型，三个高度共用这一份做法）
     ├── formal-docs-landing/          landing-template.md
     ├── pass-the-baton/               交接期的阶段技能；handoff-checklist.md、handoff-pack-template.md、roadmap-template.md、github-issue.md
     ├── spec-and-plan/                spec-template.md、plan-template.md、scripts/check-plan.mjs 命令面、scripts/lib/check-plan.mjs 逻辑

@@ -186,6 +186,7 @@
         "think-ought-vs-is": { "kind": "主", "files": ["skills/requirement-and-invariants/SKILL.md"] },
         "think-orthogonal": { "kind": "行", "files": ["skills/requirement-and-invariants/SKILL.md"] },
         "think-unknowns": { "kind": "行", "files": ["skills/requirement-and-invariants/SKILL.md"] },
+        "think-evidence": { "kind": "行", "files": ["skills/requirement-and-invariants/SKILL.md"] },
         "think-higher-order": { "kind": "行", "files": ["skills/requirement-and-invariants/SKILL.md"] },
         "think-expose-early": {
           "kind": "空",
@@ -237,6 +238,7 @@
         "think-model-first": { "kind": "主", "files": ["skills/detailed-domain-design/SKILL.md"] },
         "think-evidence": { "kind": "行", "files": ["skills/detailed-domain-design/SKILL.md"] },
         "think-closed-loop": { "kind": "行", "files": ["skills/detailed-domain-design/SKILL.md"] },
+        "think-unknowns": { "kind": "行", "files": ["skills/detailed-domain-design/domain-challenge.md"] },
         "think-higher-order": { "kind": "行", "files": ["skills/detailed-domain-design/SKILL.md"] },
         "think-expose-early": {
           "kind": "空",

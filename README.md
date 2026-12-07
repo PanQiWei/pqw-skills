@@ -10,7 +10,7 @@ claude plugin install pqw-skills@pqw
 Codex、Cursor、Kimi Code、DSH、Copilot、Gemini 的装法见[安装](#安装)。装好后问一句「这套流怎么用」，它会教你；日常做事在提示前点名 `/pqw-mode`。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.34.0-informational.svg)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.35.0-informational.svg)](./CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-29-success.svg)](#技能)
 [![skills.sh](https://skills.sh/b/PanQiWei/pqw-skills)](https://skills.sh/PanQiWei/pqw-skills)
 [![Hosts](https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Kimi%20Code%20%7C%20DSH%20%7C%20Copilot%20%7C%20Gemini-8A2BE2.svg)](#安装)
@@ -73,7 +73,7 @@ Codex、Cursor、Kimi Code、DSH、Copilot、Gemini 的装法见[安装](#安装
 
 仓库是扁平的：一个总入口技能，一个流的入口技能，13 个环节技能，一个交接期的阶段技能，九个横切的思维模型技能，一个诤友技能，加教学与写作技能。自定义的环节正文在这里，已有成熟做法的环节直接引用 pstack、ub-mode、mattpocock 的技能，不复制它们的正文。
 
-定义期由你主导，每一步回答一个问题、产出一样东西，并且是下一步的输入，顺序不能跳。交接期像接力赛的接力区，由设计会话做，你在场：定约写这一程的 spec，定程定这一程多大、要不要分程，交出写交接信息包，包里只有这一程。交出是物理条件：这一程依赖的约束已在各自的拥有者处并过评审，否则边界不算定好。约束指架构与领域边界、规格、静态检查与形式化件。交出之后，你可以把注意力移开，由主代理自主推进交付；这一程交回来，你回到设计会话收回：上手验收，再交下一程。
+定义期由你主导，每一步回答一个问题、产出一样东西，并且是下一步的输入，顺序不能跳。交接期像接力赛的接力区，由设计会话做，你在场：定约写这一程的 spec，定程定这一程多大、要不要分程，交出写交接信息包，包里只有这一程。交出是物理条件：这一程依赖的约束已在各自的拥有者处并过评审，否则边界不算定好。约束指顶层架构与上下文图、规格与统一语言、形式化件，以及写成源码的静态检查。交出之后，你可以把注意力移开，由主代理自主推进交付；这一程交回来，你回到设计会话收回：上手验收，再交下一程。
 
 ## 技能
 
@@ -92,12 +92,12 @@ Codex、Cursor、Kimi Code、DSH、Copilot、Gemini 的装法见[安装](#安装
 
 | 环节 | 技能 | 回答的问题 | 引用 |
 | --- | --- | --- | --- |
-| 1 | [requirement-and-invariants](./skills/requirement-and-invariants/SKILL.md) | 给用户什么能力，系统前后有什么区别；系统永远要守住什么 | in-your-own-words、grilling |
-| 2 | [domain-impact-analysis](./skills/domain-impact-analysis/SKILL.md) | 哪些领域受影响，要不要新领域，谁是重点谁是连带，全局怎么摆 | domain-modeling、principle-model-the-domain、blast-radius |
+| 1 | [requirement-and-invariants](./skills/requirement-and-invariants/SKILL.md) | 给用户什么能力，系统前后有什么区别，用户实际怎么做（带出处的旅程）；系统永远要守住什么 | in-your-own-words、grilling |
+| 2 | [domain-impact-analysis](./skills/domain-impact-analysis/SKILL.md) | 先拿用户旅程粗挑战一轮；哪些领域受影响，要不要新领域，谁是重点谁是连带，全局怎么摆 | domain-modeling、principle-model-the-domain、blast-radius |
 | 3 | [tech-research-and-reuse](./skills/tech-research-and-reuse/SKILL.md) | 有没有现成的库、相近系统或社区实现可复用，自造的论证是什么 | research、principle-subtract-before-you-add |
 | 4 | [formal-guard](./skills/formal-guard/SKILL.md) | 哪些性质靠测试守不住，要靠偏函数全化、数理建模与证明 | create-formal-verification-skill、statechart、maintain-formal-verification-skill |
-| 5 | [detailed-domain-design](./skills/detailed-domain-design/SKILL.md) | 领域内部的对象、关系、仓储长什么样，I/O 与查询性能怎么定 | domain-modeling、codebase-design、architect、principle-type-system-discipline、principle-boundary-discipline |
-| 6 | [formal-docs-landing](./skills/formal-docs-landing/SKILL.md) | 把定义期的产出分三路：约束落到拥有者，源码已表达的不写，这一程的材料留过程目录；确定性文档评审 | technical-writing、writing-for-agents |
+| 5 | [detailed-domain-design](./skills/detailed-domain-design/SKILL.md) | 建模之前至少一轮领域挑战，现有模型经不经得起用户的真实行为；领域内部的对象、关系、仓储长什么样，I/O 与查询性能怎么定 | domain-modeling、codebase-design、architect、principle-type-system-discipline、principle-boundary-discipline |
+| 6 | [formal-docs-landing](./skills/formal-docs-landing/SKILL.md) | 按单一事实源把定义期的产出分三路：约束落到拥有者（源码之外只有顶层架构、上下文图、规格、统一语言、形式化语言），源码说清的不写平行的注释与文档，这一程的材料留过程目录；确定性文档评审 | technical-writing、writing-for-agents |
 
 ### 交接期，设计会话与你
 
@@ -111,7 +111,7 @@ Codex、Cursor、Kimi Code、DSH、Copilot、Gemini 的装法见[安装](#安装
 | 8 | [context-pack](./skills/context-pack/SKILL.md) | 整程开工前整理上下文包并做关键环节的细化设计与技术验证；每切片前做开工包：上下文增量、技术设计与验证、细化推进方案、里程碑待办清单 | architect、prototype、principle-guard-the-context-window、recall |
 | 9 | [delegate-brief](./skills/delegate-brief/SKILL.md) | 主代理自己做是默认：先按两个判据（做对它用到多少说不出来的上下文、中间过程是不是又大又用完就扔）定自己做还是派，再过派发门；派时给齐目标、边界、规格文件、信息包，框住读量，档位按活定、顶档不当子代理；原始结果写进文件，报告限行带指针；一页讲钱是怎么花的；验收防作弊、升级、合回。自带 `check-brief.mjs` | poteto-mode、swarm、principle-separate-before-serializing-shared-state |
 | 10 | [one-lesson-rule](./skills/one-lesson-rule/SKILL.md) | 便宜档的只读哨兵子代理常驻后台，持有 spec 与 plan，每 45 分钟自己醒来取工作树事实、判六问、发十行以内的消息；主代理在停顿点处置；子代理每 30 分钟看一次健康度 | recall、show-me-your-work |
-| 11 | [slice-closeout](./skills/slice-closeout/SKILL.md) | 每切片收口六步：类型检查与 lint、对照 spec 与不变式、结构读数与差分变异（只打关键位置）、去 AI slop、证明可用；全部切片收口后整程全量读数一次；确定性验收，不做对抗性评审。自带 `metrics.mjs`（改动函数的圈复杂度、认知复杂度、CRAP）、`mutation.mjs`（热点差分变异，带预算与还原）与 `test-diff.mjs`（两份测试报告的失败集合做差，对着基线判新增的红），与语言无关的模型加 TypeScript 适配器 | code-review、deslop、unslop、principle-prove-it-works、typescript-best-practices、ub-mode |
+| 11 | [slice-closeout](./skills/slice-closeout/SKILL.md) | 每切片收口六步：类型检查与 lint、对照 spec 与不变式、结构读数与差分变异（只打关键位置）、去 AI slop、证明可用；全部切片收口后整程全量读数一次；确定性验收，不做对抗性评审。自带 `metrics.mjs`（改动函数的圈复杂度、认知复杂度、CRAP）、`mutation.mjs`（热点差分变异，带预算与还原）与 `test-diff.mjs`（两份测试报告的失败集合做差，对着基线判新增的红），与语言无关的模型加 TypeScript 适配器 | code-review、deslop、unslop、no-comments、principle-prove-it-works、typescript-best-practices、ub-mode |
 | 12 | [progress-artifacts](./skills/progress-artifacts/SKILL.md) | 用架构图、UML、快速 demo 等用完即弃的汇报件让人留在高层，放系统临时目录；自带目录脚本、`build-report.mjs` 网页汇报件生成器、demo 骨架与 `demo-append.mjs` | ketchup、prototype |
 | 13 | [cleanup](./skills/cleanup/SKILL.md) | 每切片清一次不必留给下一切片的中间产物；一程交付后全盘清理；只判断还要不要，不要的直接删；自带清理脚本与交付声明 | 无 |
 
@@ -141,11 +141,11 @@ Codex、Cursor、Kimi Code、DSH、Copilot、Gemini 的装法见[安装](#安装
 
 | 环节 | `think-orthogonal` | `think-ought-vs-is` | `think-higher-order` | `think-model-first` | `think-expose-early` | `think-right-then-well` | `think-evidence` | `think-closed-loop` | `think-unknowns` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 需求与不变式 | 行 | 主 | 行 |  | 空 |  |  |  | 行 |
+| 1 需求与不变式 | 行 | 主 | 行 |  | 空 |  | 行 |  | 行 |
 | 2 领域影响 | 主 | 行 | 行 |  | 行 |  |  |  |  |
 | 3 调研与复用 |  | 主 | 行 |  | 行 |  |  |  |  |
 | 4 形式化守护 | 行 |  | 行 | 主 | 空 |  | 主 |  |  |
-| 5 细化设计 | 行 | 空 | 行 | 主 | 空 |  | 行 | 行 |  |
+| 5 细化设计 | 行 | 空 | 行 | 主 | 空 |  | 行 | 行 | 行 |
 | 6 正式落盘 |  |  |  |  |  |  |  | 行 |  |
 | 交接期 |  | 行 | 行 |  | 主 |  | 主 | 行 |  |
 | 7 plan | 空 |  |  |  | 空 |  |  |  |  |
@@ -169,7 +169,7 @@ Codex、Cursor、Kimi Code、DSH、Copilot、Gemini 的装法见[安装](#安装
 
 | 技能 | 来源 | 版本 | 本机名 |
 | --- | --- | --- | --- |
-| poteto-mode、figure-it-out、benchmark-checklist、deslop、unslop、create-formal-verification-skill、statechart、maintain-formal-verification-skill、architect、sharpen、recall、show-me-your-work、ketchup、in-your-own-words、blast-radius、swarm、technical-writing、typescript-best-practices 及 principle 系列 | Claude Code 与 Codex 用 [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/df9bc05b818e2457ac23d3343e96e4ff284dd9e9/plugins/pstack)；Cursor 用 [cursor/plugins](https://github.com/cursor/plugins/tree/1b6d44ff26d4e242f4e8f68c391e6d2f7ca16def) 的官方 pstack | port 0.9.132；Cursor 0.15.20 | `pstack:<name>` |
+| poteto-mode、figure-it-out、benchmark-checklist、deslop、unslop、no-comments、create-formal-verification-skill、statechart、maintain-formal-verification-skill、architect、sharpen、recall、show-me-your-work、ketchup、in-your-own-words、blast-radius、swarm、technical-writing、typescript-best-practices 及 principle 系列 | Claude Code 与 Codex 用 [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude/tree/df9bc05b818e2457ac23d3343e96e4ff284dd9e9/plugins/pstack)；Cursor 用 [cursor/plugins](https://github.com/cursor/plugins/tree/1b6d44ff26d4e242f4e8f68c391e6d2f7ca16def) 的官方 pstack | port 0.9.132；Cursor 0.15.20 | `pstack:<name>` |
 | ub-mode | [unclebob/ub-mode](https://github.com/unclebob/ub-mode/tree/3da62bf3f)，只有一份 `SKILL.md`，放进宿主的用户技能目录 | 提交 3da62bf | `ub-mode` |
 | to-spec、to-tickets、to-questionnaire、research、domain-modeling、codebase-design、code-review、tdd、prototype、diagnosing-bugs、grilling、writing-for-agents | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills) | 1.3.2，提交 4ae2317 | `mattpocock-skills:<name>` |
 
