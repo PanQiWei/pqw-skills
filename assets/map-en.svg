@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1484" width="960" height="1484" role="img" aria-label="pqw-skills at a glance: thirteen steps and the handoff phase on the flow axis, nine models on the thinking axis, one candid friend, plus the entry, teaching and writing skills and the bundled scripts">
-  <title>The whole set: 29 skills, two axes</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1524" width="960" height="1524" role="img" aria-label="pqw-skills at a glance: thirteen steps and the handoff phase on the flow axis, ten models on the thinking axis, one candid friend, plus the entry, teaching and writing skills and the bundled scripts">
+  <title>The whole set: 30 skills, two axes</title>
   <style>
     /* kami 的皮肤：羊皮纸底、一个墨蓝强调色、暖灰、衬线字、细线。色值都取自 kami 的 tokens。 */
     svg { --bg:#f5f4ed; --ink:#141413; --mut:#504e49; --stone:#6b6a64; --line:#d8d5c8; --card:#faf9f5; --stripe:#EEEDE6; --human:#141413; --humanbg:#faf9f5; --agent:#1B365D; --agentbg:#EEF2F7; --good:#1B365D; }
@@ -24,9 +24,9 @@
     .agent { fill: var(--agent); } .agentbg { fill: var(--agentbg); stroke: var(--agent); stroke-width: 1; } .agentln { fill: var(--bg); stroke: var(--agent); stroke-width: 2; }
     .good { fill: var(--good); } .goodln { stroke: var(--good); stroke-width: 1.5; stroke-dasharray: 4 4; }
   </style>
-  <rect class="bg" x="0" y="0" width="960" height="1484"/>
+  <rect class="bg" x="0" y="0" width="960" height="1524"/>
   <text class="eyebrow" x="40" y="52">PQW-SKILLS</text>
-  <text class="title" x="40" y="98">The whole set: 29 skills, two axes</text>
+  <text class="title" x="40" y="98">The whole set: 30 skills, two axes</text>
   <text class="sub" x="40" y="130">Across: the flow, where you are. Down: the thinking, how to do this step. Dots mark where they meet.</text>
   <line x1="40" y1="156" x2="920" y2="156" stroke="#1B365D" stroke-width="0.8"/>
   <rect class="humanbg" x="204" y="180" width="326" height="26" rx="6"/>
@@ -71,10 +71,10 @@
   <text class="s ink" x="836.5" y="274" text-anchor="middle">to human</text>
   <text class="colnum agent" x="891.5" y="238" text-anchor="middle">13</text>
   <text class="s ink" x="891.5" y="258" text-anchor="middle">Cleanup</text>
-  <line class="goodln" x1="534" y1="216" x2="534" y2="700"/>
+  <line class="goodln" x1="534" y1="216" x2="534" y2="740"/>
   <path class="good" d="M534,206 L541,216 L534,226 L527,216 Z"/>
   <text class="act" x="40" y="276">THINKING</text>
-  <text class="s" x="126" y="276">9 models</text>
+  <text class="s" x="126" y="276">10 models</text>
   <rect class="stripe" x="40" y="286" width="880" height="40" rx="6"/>
   <text class="h3 agent" x="52" y="304">Decompose</text>
   <text class="mono mut" x="52" y="319">think-orthogonal</text>
@@ -108,167 +108,173 @@
   <circle class="agentln" cx="781.5" cy="386" r="6"/>
   <rect class="agent" x="884.5" y="379" width="14" height="14" rx="3"/>
   <circle class="agentln" cx="534" cy="386" r="6"/>
-  <text class="h3 agent" x="52" y="424">Shape</text>
-  <text class="mono mut" x="52" y="439">think-model-first</text>
-  <circle class="agent" cx="396.5" cy="426" r="8"/>
-  <circle class="agent" cx="451.5" cy="426" r="8"/>
-  <rect class="agent" x="609.5" y="419" width="14" height="14" rx="3"/>
+  <text class="h3 agent" x="52" y="424">Borrow</text>
+  <text class="mono mut" x="52" y="439">think-theory-across-fields</text>
+  <rect class="agent" x="334.5" y="419" width="14" height="14" rx="3"/>
+  <rect class="agent" x="389.5" y="419" width="14" height="14" rx="3"/>
+  <circle class="agentln" cx="451.5" cy="426" r="6"/>
+  <circle class="agentln" cx="616.5" cy="426" r="6"/>
   <rect class="stripe" x="40" y="446" width="880" height="40" rx="6"/>
-  <text class="h3 agent" x="52" y="464">Expose early</text>
-  <text class="mono mut" x="52" y="479">think-expose-early</text>
-  <rect class="agent" x="224.5" y="459" width="14" height="14" rx="3"/>
-  <circle class="agentln" cx="286.5" cy="466" r="6"/>
-  <circle class="agentln" cx="341.5" cy="466" r="6"/>
-  <rect class="agent" x="389.5" y="459" width="14" height="14" rx="3"/>
-  <rect class="agent" x="444.5" y="459" width="14" height="14" rx="3"/>
-  <rect class="agent" x="554.5" y="459" width="14" height="14" rx="3"/>
+  <text class="h3 agent" x="52" y="464">Shape</text>
+  <text class="mono mut" x="52" y="479">think-model-first</text>
+  <circle class="agent" cx="396.5" cy="466" r="8"/>
+  <circle class="agent" cx="451.5" cy="466" r="8"/>
   <rect class="agent" x="609.5" y="459" width="14" height="14" rx="3"/>
-  <rect class="agent" x="664.5" y="459" width="14" height="14" rx="3"/>
-  <circle class="agentln" cx="726.5" cy="466" r="6"/>
-  <circle class="agentln" cx="781.5" cy="466" r="6"/>
-  <circle class="agent" cx="534" cy="466" r="8"/>
-  <text class="h3 agent" x="52" y="504">Build</text>
-  <text class="mono mut" x="52" y="519">think-right-then-well</text>
+  <text class="h3 agent" x="52" y="504">Expose early</text>
+  <text class="mono mut" x="52" y="519">think-expose-early</text>
+  <rect class="agent" x="224.5" y="499" width="14" height="14" rx="3"/>
+  <circle class="agentln" cx="286.5" cy="506" r="6"/>
+  <circle class="agentln" cx="341.5" cy="506" r="6"/>
+  <rect class="agent" x="389.5" y="499" width="14" height="14" rx="3"/>
+  <rect class="agent" x="444.5" y="499" width="14" height="14" rx="3"/>
+  <rect class="agent" x="554.5" y="499" width="14" height="14" rx="3"/>
   <rect class="agent" x="609.5" y="499" width="14" height="14" rx="3"/>
+  <rect class="agent" x="664.5" y="499" width="14" height="14" rx="3"/>
   <circle class="agentln" cx="726.5" cy="506" r="6"/>
-  <circle class="agent" cx="781.5" cy="506" r="8"/>
+  <circle class="agentln" cx="781.5" cy="506" r="6"/>
+  <circle class="agent" cx="534" cy="506" r="8"/>
   <rect class="stripe" x="40" y="526" width="880" height="40" rx="6"/>
-  <text class="h3 agent" x="52" y="544">Prove</text>
-  <text class="mono mut" x="52" y="559">think-evidence</text>
-  <circle class="agentln" cx="231.5" cy="546" r="6"/>
-  <circle class="agent" cx="396.5" cy="546" r="8"/>
-  <circle class="agentln" cx="451.5" cy="546" r="6"/>
-  <circle class="agent" cx="671.5" cy="546" r="8"/>
-  <circle class="agent" cx="726.5" cy="546" r="8"/>
+  <text class="h3 agent" x="52" y="544">Build</text>
+  <text class="mono mut" x="52" y="559">think-right-then-well</text>
+  <rect class="agent" x="609.5" y="539" width="14" height="14" rx="3"/>
+  <circle class="agentln" cx="726.5" cy="546" r="6"/>
   <circle class="agent" cx="781.5" cy="546" r="8"/>
-  <circle class="agent" cx="534" cy="546" r="8"/>
-  <text class="h3 agent" x="52" y="584">Hand off</text>
-  <text class="mono mut" x="52" y="599">think-closed-loop</text>
+  <text class="h3 agent" x="52" y="584">Prove</text>
+  <text class="mono mut" x="52" y="599">think-evidence</text>
+  <circle class="agentln" cx="231.5" cy="586" r="6"/>
+  <circle class="agent" cx="396.5" cy="586" r="8"/>
   <circle class="agentln" cx="451.5" cy="586" r="6"/>
-  <circle class="agentln" cx="506.5" cy="586" r="6"/>
-  <circle class="agentln" cx="616.5" cy="586" r="6"/>
   <circle class="agent" cx="671.5" cy="586" r="8"/>
   <circle class="agent" cx="726.5" cy="586" r="8"/>
-  <circle class="agentln" cx="836.5" cy="586" r="6"/>
-  <circle class="agentln" cx="534" cy="586" r="6"/>
+  <circle class="agent" cx="781.5" cy="586" r="8"/>
+  <circle class="agent" cx="534" cy="586" r="8"/>
   <rect class="stripe" x="40" y="606" width="880" height="40" rx="6"/>
-  <text class="h3 agent" x="52" y="624">Ask</text>
-  <text class="mono mut" x="52" y="639">think-unknowns</text>
-  <circle class="agentln" cx="231.5" cy="626" r="6"/>
+  <text class="h3 agent" x="52" y="624">Hand off</text>
+  <text class="mono mut" x="52" y="639">think-closed-loop</text>
   <circle class="agentln" cx="451.5" cy="626" r="6"/>
+  <circle class="agentln" cx="506.5" cy="626" r="6"/>
   <circle class="agentln" cx="616.5" cy="626" r="6"/>
-  <circle class="agentln" cx="671.5" cy="626" r="6"/>
-  <rect class="agent" x="884.5" y="619" width="14" height="14" rx="3"/>
-  <line class="rule" x1="40" y1="653" x2="920" y2="653"/>
-  <rect class="humanstripe" x="40" y="660" width="880" height="40" rx="6"/>
-  <text class="h3 human" x="52" y="678">To the human</text>
-  <text class="mono mut" x="52" y="693">candid-friend</text>
-  <rect class="human" x="224.5" y="673" width="14" height="14" rx="3"/>
-  <rect class="human" x="554.5" y="673" width="14" height="14" rx="3"/>
-  <circle class="humanln" cx="671.5" cy="680" r="6"/>
-  <circle class="humanln" cx="726.5" cy="680" r="6"/>
-  <rect class="human" x="829.5" y="673" width="14" height="14" rx="3"/>
-  <rect class="human" x="884.5" y="673" width="14" height="14" rx="3"/>
-  <rect class="human" x="527" y="673" width="14" height="14" rx="3"/>
-  <circle class="agent" cx="212" cy="756" r="8"/><text class="s" x="228" y="760">the step's output is the model</text>
-  <rect class="agent" x="420" y="749" width="14" height="14" rx="3"/><text class="s" x="443" y="760">a slot in the template</text>
-  <circle class="agentln" cx="592" cy="756" r="6"/><text class="s" x="606" y="760">a pointer line at the step</text>
-  <path class="good" d="M830,747 L837,756 L830,765 L823,756 Z"/><text class="s" x="844" y="760">handoff phase</text>
-  <line class="rule" x1="40" y1="790" x2="920" y2="790"/>
-  <text class="h2" x="40" y="828">13 steps and the handoff phase, one question each</text>
-  <rect class="humanbg" x="40" y="844" width="26" height="20" rx="5"/><text class="s human" x="53" y="858" text-anchor="middle" style="font-weight:700">1</text>
-  <text class="mono ink" x="76" y="858">requirement-and-invariants</text>
-  <text class="s" x="272" y="858">What users get; what must always hold</text>
-  <rect class="humanbg" x="40" y="872" width="26" height="20" rx="5"/><text class="s human" x="53" y="886" text-anchor="middle" style="font-weight:700">2</text>
-  <text class="mono ink" x="76" y="886">domain-impact-analysis</text>
-  <text class="s" x="272" y="886">Domains affected; where borders go</text>
-  <rect class="humanbg" x="40" y="900" width="26" height="20" rx="5"/><text class="s human" x="53" y="914" text-anchor="middle" style="font-weight:700">3</text>
-  <text class="mono ink" x="76" y="914">tech-research-and-reuse</text>
-  <text class="s" x="272" y="914">Is something ready to reuse</text>
-  <rect class="humanbg" x="40" y="928" width="26" height="20" rx="5"/><text class="s human" x="53" y="942" text-anchor="middle" style="font-weight:700">4</text>
-  <text class="mono ink" x="76" y="942">formal-guard</text>
-  <text class="s" x="272" y="942">Which properties tests cannot guard</text>
-  <rect class="humanbg" x="40" y="956" width="26" height="20" rx="5"/><text class="s human" x="53" y="970" text-anchor="middle" style="font-weight:700">5</text>
-  <text class="mono ink" x="76" y="970">detailed-domain-design</text>
-  <text class="s" x="272" y="970">Objects, relations, storage shapes</text>
-  <rect class="humanbg" x="40" y="984" width="26" height="20" rx="5"/><text class="s human" x="53" y="998" text-anchor="middle" style="font-weight:700">6</text>
-  <text class="mono ink" x="76" y="998">formal-docs-landing</text>
-  <text class="s" x="272" y="998">Which outputs are constraints; who owns them</text>
-  <rect class="humanbg" x="40" y="1012" width="26" height="20" rx="5"/><text class="s human" x="53" y="1026" text-anchor="middle" style="font-weight:700">H</text>
-  <text class="mono ink" x="76" y="1026">pass-the-baton</text>
-  <text class="s" x="272" y="1026">How a run is passed and taken back</text>
-  <rect class="agentbg" x="490" y="844" width="26" height="20" rx="5"/><text class="s agent" x="503" y="858" text-anchor="middle" style="font-weight:700">7</text>
-  <text class="mono ink" x="526" y="858">spec-and-plan</text>
-  <text class="s" x="722" y="858">Which slices, in which order</text>
-  <rect class="agentbg" x="490" y="872" width="26" height="20" rx="5"/><text class="s agent" x="503" y="886" text-anchor="middle" style="font-weight:700">8</text>
-  <text class="mono ink" x="526" y="886">context-pack</text>
-  <text class="s" x="722" y="886">What to know before starting</text>
-  <rect class="agentbg" x="490" y="900" width="26" height="20" rx="5"/><text class="s agent" x="503" y="914" text-anchor="middle" style="font-weight:700">9</text>
-  <text class="mono ink" x="526" y="914">delegate-brief</text>
-  <text class="s" x="722" y="914">Do it yourself, or delegate</text>
-  <rect class="agentbg" x="490" y="928" width="26" height="20" rx="5"/><text class="s agent" x="503" y="942" text-anchor="middle" style="font-weight:700">10</text>
-  <text class="mono ink" x="526" y="942">one-lesson-rule</text>
-  <text class="s" x="722" y="942">Any drift, looping or context rot</text>
-  <rect class="agentbg" x="490" y="956" width="26" height="20" rx="5"/><text class="s agent" x="503" y="970" text-anchor="middle" style="font-weight:700">11</text>
-  <text class="mono ink" x="526" y="970">slice-closeout</text>
-  <text class="s" x="722" y="970">Were the promises kept</text>
-  <rect class="agentbg" x="490" y="984" width="26" height="20" rx="5"/><text class="s agent" x="503" y="998" text-anchor="middle" style="font-weight:700">12</text>
-  <text class="mono ink" x="526" y="998">progress-artifacts</text>
-  <text class="s" x="722" y="998">How a human gets it in ten minutes</text>
-  <rect class="agentbg" x="490" y="1012" width="26" height="20" rx="5"/><text class="s agent" x="503" y="1026" text-anchor="middle" style="font-weight:700">13</text>
-  <text class="mono ink" x="526" y="1026">cleanup</text>
-  <text class="s" x="722" y="1026">What to clean; what awaits review</text>
-  <line class="rule" x1="40" y1="1050" x2="920" y2="1050"/>
-  <rect class="card" x="40" y="1074" width="280" height="168" rx="6"/>
-  <text class="h3" x="56" y="1100">Entry and teaching</text>
-  <text class="mono agent" x="56" y="1126">pqw-mode</text>
-  <text class="s" x="56" y="1143">Top entry: scenario, models, skill</text>
-  <text class="mono agent" x="56" y="1166">single-session-dev-flow</text>
-  <text class="s" x="56" y="1183">Flow entry: who qualifies, order, handoff</text>
-  <text class="mono agent" x="56" y="1206">teach-pqw-skills</text>
-  <text class="s" x="56" y="1223">Teaches people how to use the flow</text>
-  <rect class="card" x="340" y="1074" width="280" height="128" rx="6"/>
-  <text class="h3" x="356" y="1100">Writing</text>
-  <text class="mono agent" x="356" y="1126">clear-writing</text>
-  <text class="s" x="356" y="1143">Clear writing for docs and prompts</text>
-  <text class="mono agent" x="356" y="1166">write-agents-md</text>
-  <text class="s" x="356" y="1183">How to write and govern AGENTS.md</text>
-  <rect class="card" x="640" y="1074" width="280" height="128" rx="6"/>
-  <text class="h3" x="656" y="1100">For your project</text>
-  <text class="mono agent" x="656" y="1126">resident-card</text>
-  <text class="s" x="656" y="1143">A resident card for your entry file</text>
-  <text class="mono agent" x="656" y="1166">access points</text>
-  <text class="s" x="656" y="1183">One table: your commands and paths</text>
-  <text class="h2" x="40" y="1292">Bundled scripts</text>
-  <text class="s" x="212" y="1292">run with node; deterministic, no model judgment</text>
-  <rect class="chip" x="40" y="1308" width="280" height="30" rx="6"/>
-  <text class="mono agent" x="52" y="1328">check-plan</text>
-  <text class="s" x="158" y="1328">Checks plan and pack</text>
-  <rect class="chip" x="340" y="1308" width="280" height="30" rx="6"/>
-  <text class="mono agent" x="352" y="1328">consumers</text>
-  <text class="s" x="458" y="1328">Finds a change's consumers</text>
-  <rect class="chip" x="640" y="1308" width="280" height="30" rx="6"/>
-  <text class="mono agent" x="652" y="1328">check-brief</text>
-  <text class="s" x="758" y="1328">Checks a delegation brief</text>
-  <rect class="chip" x="40" y="1346" width="280" height="30" rx="6"/>
-  <text class="mono agent" x="52" y="1366">sentinel</text>
-  <text class="s" x="158" y="1366">Sentinel's worktree facts</text>
-  <rect class="chip" x="340" y="1346" width="280" height="30" rx="6"/>
-  <text class="mono agent" x="352" y="1366">metrics</text>
-  <text class="s" x="458" y="1366">Structure metrics</text>
-  <rect class="chip" x="640" y="1346" width="280" height="30" rx="6"/>
-  <text class="mono agent" x="652" y="1366">mutation</text>
-  <text class="s" x="758" y="1366">Differential mutation</text>
-  <rect class="chip" x="40" y="1384" width="280" height="30" rx="6"/>
-  <text class="mono agent" x="52" y="1404">build-report</text>
-  <text class="s" x="158" y="1404">Builds the web report</text>
-  <rect class="chip" x="340" y="1384" width="280" height="30" rx="6"/>
-  <text class="mono agent" x="352" y="1404">demo-append</text>
-  <text class="s" x="458" y="1404">Appends a demo section</text>
-  <rect class="chip" x="640" y="1384" width="280" height="30" rx="6"/>
-  <text class="mono agent" x="652" y="1404">cleanup</text>
-  <text class="s" x="758" y="1404">Lists and cleans leftovers</text>
-  <rect class="chip" x="40" y="1422" width="280" height="30" rx="6"/>
-  <text class="mono agent" x="52" y="1442">test-diff</text>
-  <text class="s" x="158" y="1442">Diffs test reports</text>
+  <circle class="agent" cx="671.5" cy="626" r="8"/>
+  <circle class="agent" cx="726.5" cy="626" r="8"/>
+  <circle class="agentln" cx="836.5" cy="626" r="6"/>
+  <circle class="agentln" cx="534" cy="626" r="6"/>
+  <text class="h3 agent" x="52" y="664">Ask</text>
+  <text class="mono mut" x="52" y="679">think-unknowns</text>
+  <circle class="agentln" cx="231.5" cy="666" r="6"/>
+  <circle class="agentln" cx="451.5" cy="666" r="6"/>
+  <circle class="agentln" cx="616.5" cy="666" r="6"/>
+  <circle class="agentln" cx="671.5" cy="666" r="6"/>
+  <rect class="agent" x="884.5" y="659" width="14" height="14" rx="3"/>
+  <line class="rule" x1="40" y1="693" x2="920" y2="693"/>
+  <rect class="humanstripe" x="40" y="700" width="880" height="40" rx="6"/>
+  <text class="h3 human" x="52" y="718">To the human</text>
+  <text class="mono mut" x="52" y="733">candid-friend</text>
+  <rect class="human" x="224.5" y="713" width="14" height="14" rx="3"/>
+  <rect class="human" x="554.5" y="713" width="14" height="14" rx="3"/>
+  <circle class="humanln" cx="671.5" cy="720" r="6"/>
+  <circle class="humanln" cx="726.5" cy="720" r="6"/>
+  <rect class="human" x="829.5" y="713" width="14" height="14" rx="3"/>
+  <rect class="human" x="884.5" y="713" width="14" height="14" rx="3"/>
+  <rect class="human" x="527" y="713" width="14" height="14" rx="3"/>
+  <circle class="agent" cx="212" cy="796" r="8"/><text class="s" x="228" y="800">the step's output is the model</text>
+  <rect class="agent" x="420" y="789" width="14" height="14" rx="3"/><text class="s" x="443" y="800">a slot in the template</text>
+  <circle class="agentln" cx="592" cy="796" r="6"/><text class="s" x="606" y="800">a pointer line at the step</text>
+  <path class="good" d="M830,787 L837,796 L830,805 L823,796 Z"/><text class="s" x="844" y="800">handoff phase</text>
+  <line class="rule" x1="40" y1="830" x2="920" y2="830"/>
+  <text class="h2" x="40" y="868">13 steps and the handoff phase, one question each</text>
+  <rect class="humanbg" x="40" y="884" width="26" height="20" rx="5"/><text class="s human" x="53" y="898" text-anchor="middle" style="font-weight:700">1</text>
+  <text class="mono ink" x="76" y="898">requirement-and-invariants</text>
+  <text class="s" x="272" y="898">What users get; what must always hold</text>
+  <rect class="humanbg" x="40" y="912" width="26" height="20" rx="5"/><text class="s human" x="53" y="926" text-anchor="middle" style="font-weight:700">2</text>
+  <text class="mono ink" x="76" y="926">domain-impact-analysis</text>
+  <text class="s" x="272" y="926">Domains affected; where borders go</text>
+  <rect class="humanbg" x="40" y="940" width="26" height="20" rx="5"/><text class="s human" x="53" y="954" text-anchor="middle" style="font-weight:700">3</text>
+  <text class="mono ink" x="76" y="954">tech-research-and-reuse</text>
+  <text class="s" x="272" y="954">Is something ready to reuse</text>
+  <rect class="humanbg" x="40" y="968" width="26" height="20" rx="5"/><text class="s human" x="53" y="982" text-anchor="middle" style="font-weight:700">4</text>
+  <text class="mono ink" x="76" y="982">formal-guard</text>
+  <text class="s" x="272" y="982">Which properties tests cannot guard</text>
+  <rect class="humanbg" x="40" y="996" width="26" height="20" rx="5"/><text class="s human" x="53" y="1010" text-anchor="middle" style="font-weight:700">5</text>
+  <text class="mono ink" x="76" y="1010">detailed-domain-design</text>
+  <text class="s" x="272" y="1010">Objects, relations, storage shapes</text>
+  <rect class="humanbg" x="40" y="1024" width="26" height="20" rx="5"/><text class="s human" x="53" y="1038" text-anchor="middle" style="font-weight:700">6</text>
+  <text class="mono ink" x="76" y="1038">formal-docs-landing</text>
+  <text class="s" x="272" y="1038">Which outputs are constraints; who owns them</text>
+  <rect class="humanbg" x="40" y="1052" width="26" height="20" rx="5"/><text class="s human" x="53" y="1066" text-anchor="middle" style="font-weight:700">H</text>
+  <text class="mono ink" x="76" y="1066">pass-the-baton</text>
+  <text class="s" x="272" y="1066">How a run is passed and taken back</text>
+  <rect class="agentbg" x="490" y="884" width="26" height="20" rx="5"/><text class="s agent" x="503" y="898" text-anchor="middle" style="font-weight:700">7</text>
+  <text class="mono ink" x="526" y="898">spec-and-plan</text>
+  <text class="s" x="722" y="898">Which slices, in which order</text>
+  <rect class="agentbg" x="490" y="912" width="26" height="20" rx="5"/><text class="s agent" x="503" y="926" text-anchor="middle" style="font-weight:700">8</text>
+  <text class="mono ink" x="526" y="926">context-pack</text>
+  <text class="s" x="722" y="926">What to know before starting</text>
+  <rect class="agentbg" x="490" y="940" width="26" height="20" rx="5"/><text class="s agent" x="503" y="954" text-anchor="middle" style="font-weight:700">9</text>
+  <text class="mono ink" x="526" y="954">delegate-brief</text>
+  <text class="s" x="722" y="954">Do it yourself, or delegate</text>
+  <rect class="agentbg" x="490" y="968" width="26" height="20" rx="5"/><text class="s agent" x="503" y="982" text-anchor="middle" style="font-weight:700">10</text>
+  <text class="mono ink" x="526" y="982">one-lesson-rule</text>
+  <text class="s" x="722" y="982">Any drift, looping or context rot</text>
+  <rect class="agentbg" x="490" y="996" width="26" height="20" rx="5"/><text class="s agent" x="503" y="1010" text-anchor="middle" style="font-weight:700">11</text>
+  <text class="mono ink" x="526" y="1010">slice-closeout</text>
+  <text class="s" x="722" y="1010">Were the promises kept</text>
+  <rect class="agentbg" x="490" y="1024" width="26" height="20" rx="5"/><text class="s agent" x="503" y="1038" text-anchor="middle" style="font-weight:700">12</text>
+  <text class="mono ink" x="526" y="1038">progress-artifacts</text>
+  <text class="s" x="722" y="1038">How a human gets it in ten minutes</text>
+  <rect class="agentbg" x="490" y="1052" width="26" height="20" rx="5"/><text class="s agent" x="503" y="1066" text-anchor="middle" style="font-weight:700">13</text>
+  <text class="mono ink" x="526" y="1066">cleanup</text>
+  <text class="s" x="722" y="1066">What to clean; what awaits review</text>
+  <line class="rule" x1="40" y1="1090" x2="920" y2="1090"/>
+  <rect class="card" x="40" y="1114" width="280" height="168" rx="6"/>
+  <text class="h3" x="56" y="1140">Entry and teaching</text>
+  <text class="mono agent" x="56" y="1166">pqw-mode</text>
+  <text class="s" x="56" y="1183">Top entry: scenario, models, skill</text>
+  <text class="mono agent" x="56" y="1206">single-session-dev-flow</text>
+  <text class="s" x="56" y="1223">Flow entry: who qualifies, order, handoff</text>
+  <text class="mono agent" x="56" y="1246">teach-pqw-skills</text>
+  <text class="s" x="56" y="1263">Teaches people how to use the flow</text>
+  <rect class="card" x="340" y="1114" width="280" height="128" rx="6"/>
+  <text class="h3" x="356" y="1140">Writing</text>
+  <text class="mono agent" x="356" y="1166">clear-writing</text>
+  <text class="s" x="356" y="1183">Clear writing for docs and prompts</text>
+  <text class="mono agent" x="356" y="1206">write-agents-md</text>
+  <text class="s" x="356" y="1223">How to write and govern AGENTS.md</text>
+  <rect class="card" x="640" y="1114" width="280" height="128" rx="6"/>
+  <text class="h3" x="656" y="1140">For your project</text>
+  <text class="mono agent" x="656" y="1166">resident-card</text>
+  <text class="s" x="656" y="1183">A resident card for your entry file</text>
+  <text class="mono agent" x="656" y="1206">access points</text>
+  <text class="s" x="656" y="1223">One table: your commands and paths</text>
+  <text class="h2" x="40" y="1332">Bundled scripts</text>
+  <text class="s" x="212" y="1332">run with node; deterministic, no model judgment</text>
+  <rect class="chip" x="40" y="1348" width="280" height="30" rx="6"/>
+  <text class="mono agent" x="52" y="1368">check-plan</text>
+  <text class="s" x="158" y="1368">Checks plan and pack</text>
+  <rect class="chip" x="340" y="1348" width="280" height="30" rx="6"/>
+  <text class="mono agent" x="352" y="1368">consumers</text>
+  <text class="s" x="458" y="1368">Finds a change's consumers</text>
+  <rect class="chip" x="640" y="1348" width="280" height="30" rx="6"/>
+  <text class="mono agent" x="652" y="1368">check-brief</text>
+  <text class="s" x="758" y="1368">Checks a delegation brief</text>
+  <rect class="chip" x="40" y="1386" width="280" height="30" rx="6"/>
+  <text class="mono agent" x="52" y="1406">sentinel</text>
+  <text class="s" x="158" y="1406">Sentinel's worktree facts</text>
+  <rect class="chip" x="340" y="1386" width="280" height="30" rx="6"/>
+  <text class="mono agent" x="352" y="1406">metrics</text>
+  <text class="s" x="458" y="1406">Structure metrics</text>
+  <rect class="chip" x="640" y="1386" width="280" height="30" rx="6"/>
+  <text class="mono agent" x="652" y="1406">mutation</text>
+  <text class="s" x="758" y="1406">Differential mutation</text>
+  <rect class="chip" x="40" y="1424" width="280" height="30" rx="6"/>
+  <text class="mono agent" x="52" y="1444">build-report</text>
+  <text class="s" x="158" y="1444">Builds the web report</text>
+  <rect class="chip" x="340" y="1424" width="280" height="30" rx="6"/>
+  <text class="mono agent" x="352" y="1444">demo-append</text>
+  <text class="s" x="458" y="1444">Appends a demo section</text>
+  <rect class="chip" x="640" y="1424" width="280" height="30" rx="6"/>
+  <text class="mono agent" x="652" y="1444">cleanup</text>
+  <text class="s" x="758" y="1444">Lists and cleans leftovers</text>
+  <rect class="chip" x="40" y="1462" width="280" height="30" rx="6"/>
+  <text class="mono agent" x="52" y="1482">test-diff</text>
+  <text class="s" x="158" y="1482">Diffs test reports</text>
 </svg>

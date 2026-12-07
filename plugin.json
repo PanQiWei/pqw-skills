@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pqw-skills",
-  "version": "0.35.0",
-  "description": "A development flow for large changes: define with the human, hand off one run at a time, let the agent deliver in slices, then verify. 29 skills, nine of them thinking models.",
+  "version": "0.36.0",
+  "description": "A development flow for large changes: define with the human, hand off one run at a time, let the agent deliver in slices, then verify. 30 skills, ten of them thinking models.",
   "author": {
     "name": "PanQiWei",
     "url": "https://github.com/PanQiWei"

@@ -30,7 +30,7 @@ pqw-skills/
 ├── .claude-plugin/
 │   ├── plugin.json           插件清单：名字、版本、skills 数组逐个列出技能目录
 │   └── marketplace.json      仓库自带的单插件市场，供 claude plugin marketplace add
-├── design/                   设计文档：环节映射、自带资产与接入点、吸收的外部经验；context-map.json 是上下文地图（流程轴乘思维轴的矩阵，加流程轴自己的前后关系 flow、回到上层的一行 up、全部模型共用的前提 premise、管着九个模型的两句总纲 spine）的唯一源；consumer-contract.json 是接入约定（槽位名、交接信息包的节、常驻卡片）与它的版本，消费项目只钉这个版本
+├── design/                   设计文档：环节映射、自带资产与接入点、吸收的外部经验；context-map.json 是上下文地图（流程轴乘思维轴的矩阵，加流程轴自己的前后关系 flow、回到上层的一行 up、全部模型共用的前提 premise、管着十个模型的两句总纲 spine）的唯一源；consumer-contract.json 是接入约定（槽位名、交接信息包的节、常驻卡片）与它的版本，消费项目只钉这个版本
 ├── scripts/
 │   ├── link-skills.sh        本机开发：把每个技能与元技能软链进 ~/.claude/skills 与 ~/.agents/skills
 │   ├── release-notes.mjs     从 CHANGELOG.md 取某一版的 GitHub Release 标题与正文
@@ -56,7 +56,10 @@ pqw-skills/
     ├── cleanup/                      checklist-template.md、scripts/cleanup.mjs
     ├── think-orthogonal/             思维模型，横切；requirements-and-design.md、planning.md、diagnose-and-refactor.md
     ├── think-ought-vs-is/            思维模型，横切；design-and-build.md、optimize-and-refactor.md、diagnose.md、no-more.md
+    ├── think-higher-order/           思维模型，横切；first-principles.md、derivatives.md、orders.md、examples.md
+    ├── think-theory-across-fields/   思维模型，横切；sources.md
     ├── think-model-first/            思维模型，横切；partial-and-total.md、translate.md、how-deep.md
+    ├── think-expose-early/           思维模型，横切；layers.md、property-tests.md、derive-before-run.md、risk-first.md
     ├── think-right-then-well/        思维模型，横切；two-rounds.md、taste-checklist.md
     ├── think-evidence/               思维模型，横切；what-counts.md、tests-and-proofs.md、acceptance.md
     ├── think-closed-loop/            思维模型，横切；information.md、feedback-loop.md、batch-size.md、handoffs.md
@@ -84,9 +87,9 @@ pqw-skills/
 - **自定义**：正文在本仓库，例如 `formal-guard`、`one-lesson-rule`。
 - **引用外部**：正文只写本仓库的补充，用「加载技能 `<外部技能>`」指向 pstack、ub-mode、mattpocock 的技能，不复制它们的正文；Matt 的 `to-spec`、`to-tickets`、`to-questionnaire` 禁止模型调用，改为按已安装路径直接读正文。外部技能的名字和版本登记在 `README.md` 的依赖表。
 
-另有九个横切的思维模型技能，`think-` 前缀，全部自定义。它们不是环节，回答「做这一步时怎么想」；每个长成同一副骨架：一个问题、人会怎样做、三句动作、按工作类型的表、写在哪、什么时候必须重做、相邻的模型，正文 50 行以内，细节放至多五页展开。环节技能在要用到的那一步上放一句一字不差的指路行或模板空位，不复述做法。哪个环节用哪个模型，唯一源是 `design/context-map.json`，`check-repo` 第 10 段按它逐格核，并核骨架、防复述、核 README 的矩阵表与入口能走到七个技能。
+另有十个横切的思维模型技能，`think-` 前缀，全部自定义。它们不是环节，回答「做这一步时怎么想」；每个长成同一副骨架：一个问题、人会怎样做、三句动作、按工作类型的表、写在哪、什么时候必须重做、相邻的模型，正文 50 行以内，细节放至多五页展开。环节技能在要用到的那一步上放一句一字不差的指路行或模板空位，不复述做法。哪个环节用哪个模型，唯一源是 `design/context-map.json`，`check-repo` 第 10 段按它逐格核，并核骨架、防复述、核 README 的矩阵表与入口能走到七个技能。
 
-另有一个流程轴上横切的技能 `candid-friend`（诤友），自定义。它不是思维模型，不用 `think-` 前缀，不进矩阵：它管代理对人说什么，看到人这一侧的风险说一次，人定了就照做。它放在哪些环节、模板里有哪些空位，登记在 `design/context-map.json` 的 `crosscut`，`check-repo` 按同样的核法核。前提、两句总纲加九个模型与诤友各一句，压成 `single-session-dev-flow/resident-card.md` 这份常驻卡片，`check-repo` 核它点到每个技能。
+另有一个流程轴上横切的技能 `candid-friend`（诤友），自定义。它不是思维模型，不用 `think-` 前缀，不进矩阵：它管代理对人说什么，看到人这一侧的风险说一次，人定了就照做。它放在哪些环节、模板里有哪些空位，登记在 `design/context-map.json` 的 `crosscut`，`check-repo` 按同样的核法核。前提、两句总纲加十个模型与诤友各一句，压成 `single-session-dev-flow/resident-card.md` 这份常驻卡片，`check-repo` 核它点到每个技能。
 
 另有一个流程轴上的阶段技能 `pass-the-baton`（交棒），自定义。它是交接期的家，夹在定义期与交付期之间，不是编号的环节，也不是思维模型，不进矩阵，正文 60 行以内。它的指路行登记在 `design/context-map.json` 的 `stages`，`check-repo` 与 `crosscut` 同样核；入口、教学与两份 README 都要点到它。
 

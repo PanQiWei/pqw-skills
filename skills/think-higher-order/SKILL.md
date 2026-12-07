@@ -42,6 +42,6 @@ description: 思维模型：升维。回到第一性原理推应然：要守的�
 
 ## 相邻的模型
 
-`think-orthogonal`：这个问题的空间怎么拆；一条轴收成一个部件归它。`think-ought-vs-is`：这件事的工作到底是什么；差异找到之后在哪一阶修，归本模型。`think-model-first`：代码该长成什么形状。`think-expose-early`：问题怎样最早、最便宜地暴露出来。`think-right-then-well`：按什么顺序建，怎样算好。`think-evidence`：怎么知道它是真的。`think-closed-loop`：这件事该由谁做，一次做多大，多久看一次。`think-unknowns`：没说清的地方，凭什么定。
+`think-orthogonal`：这个问题的空间怎么拆；一条轴收成一个部件归它。`think-ought-vs-is`：这件事的工作到底是什么；差异找到之后在哪一阶修，归本模型。`think-model-first`：代码该长成什么形状。`think-expose-early`：问题怎样最早、最便宜地暴露出来。`think-right-then-well`：按什么顺序建，怎样算好。`think-evidence`：怎么知道它是真的。`think-closed-loop`：这件事该由谁做，一次做多大，多久看一次。`think-unknowns`：没说清的地方，凭什么定。`think-theory-across-fields`：这件事在别处是不是已经有人解过、证过；推出的应然拿别处已有的结论印证归它。
 
 主线：少即是多。回到上层：全部思维模型的表、放在一件事上的次序与整条流的顺序，在入口技能 `single-session-dev-flow`；按场景做事从总入口 `pqw-mode` 进。

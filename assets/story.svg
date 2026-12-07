@@ -186,9 +186,9 @@
 
     <rect class="card" x="640" y="886" width="280" height="186" rx="6"/>
     <text class="big" x="658" y="926">不乱想</text>
-    <text class="bi" x="658" y="958">它带着九个想法做每件事：拆、</text>
-    <text class="bi" x="658" y="980">找差异、升维、定形、早暴露、建、</text>
-    <text class="bi" x="658" y="1002">证、转手、问。</text>
+    <text class="bi" x="658" y="958">它带着十个想法做每件事：拆、</text>
+    <text class="bi" x="658" y="980">找差异、升维、借力、定形、</text>
+    <text class="bi" x="658" y="1002">早暴露、建、证、转手、问。</text>
     <text class="bi" x="658" y="1024">写在产出里，不靠它自觉。</text>
     <text class="mono agent" x="658" y="1050">think-*</text>
 
@@ -229,9 +229,9 @@
 
   <!-- 数字 -->
   <rect class="card" x="620" y="1330" width="300" height="134" rx="6"/>
-  <text class="num" x="650" y="1376">29</text><text class="s" x="696" y="1374">个技能</text>
-  <text class="num" x="790" y="1376">13</text><text class="s" x="836" y="1374">个环节</text>
-  <text class="num" x="650" y="1432">9</text><text class="s" x="676" y="1430">个思维模型</text>
-  <text class="num" x="790" y="1432">7</text><text class="s" x="816" y="1430">个宿主可装</text>
+  <text class="num" x="650" y="1376">30</text><text class="s" x="696" y="1374">个技能</text>
+  <text class="num" x="806" y="1376">13</text><text class="s" x="852" y="1374">个环节</text>
+  <text class="num" x="650" y="1432">10</text><text class="s" x="696" y="1430">个思维模型</text>
+  <text class="num" x="806" y="1432">7</text><text class="s" x="832" y="1430">个宿主可装</text>
   <text class="s" x="650" y="1452">Claude Code · Codex · Cursor · Copilot · Kimi …</text>
 </svg>

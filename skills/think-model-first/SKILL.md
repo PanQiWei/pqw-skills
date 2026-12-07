@@ -44,6 +44,6 @@ description: 思维模型：建模先于代码。写碰到状态与操作的代�
 
 ## 相邻的模型
 
-`think-ought-vs-is`：这件事的工作到底是什么。`think-orthogonal`：这个问题的空间怎么拆。`think-right-then-well`：按什么顺序建，怎样算好。`think-evidence`：怎么知道它是真的。`think-closed-loop`：这件事该由谁做，一次做多大，多久看一次。`think-unknowns`：没说清的地方，凭什么定。`think-higher-order`：这件事该在哪一阶上解决。`think-expose-early`：问题怎样最早、最便宜地暴露出来；全化表与模型怎样落成先建的类型与性质测试，归它。
+`think-ought-vs-is`：这件事的工作到底是什么。`think-orthogonal`：这个问题的空间怎么拆。`think-right-then-well`：按什么顺序建，怎样算好。`think-evidence`：怎么知道它是真的。`think-closed-loop`：这件事该由谁做，一次做多大，多久看一次。`think-unknowns`：没说清的地方，凭什么定。`think-higher-order`：这件事该在哪一阶上解决。`think-expose-early`：问题怎样最早、最便宜地暴露出来；全化表与模型怎样落成先建的类型与性质测试，归它。`think-theory-across-fields`：这件事在别处是不是已经有人解过、证过。
 
 主线：慢即是快。回到上层：全部思维模型的表、放在一件事上的次序与整条流的顺序，在入口技能 `single-session-dev-flow`；按场景做事从总入口 `pqw-mode` 进。

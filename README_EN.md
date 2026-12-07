@@ -1,6 +1,6 @@
 # pqw-skills
 
-Hand a long run to your agent, and trust it: you set the boundaries together, hand off one run at a time, the agent delivers in slices, and you come back to verify. 29 agent skills for Claude Code, Codex, Cursor and other coding agents.
+Hand a long run to your agent, and trust it: you set the boundaries together, hand off one run at a time, the agent delivers in slices, and you come back to verify. 30 agent skills for Claude Code, Codex, Cursor and other coding agents.
 
 ```bash
 claude plugin marketplace add PanQiWei/pqw-skills
@@ -10,8 +10,8 @@ claude plugin install pqw-skills@pqw
 For Codex, Cursor, Kimi Code, DSH, Copilot and Gemini, see [Install](#install). After the install, ask "how do I use this flow" and the agent teaches you. For everyday work, start your prompt with `/pqw-mode`.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.35.0-informational.svg)](./CHANGELOG.md)
-[![Skills](https://img.shields.io/badge/skills-29-success.svg)](#skills)
+[![Version](https://img.shields.io/badge/version-0.36.0-informational.svg)](./CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-30-success.svg)](#skills)
 [![skills.sh](https://skills.sh/b/PanQiWei/pqw-skills)](https://skills.sh/PanQiWei/pqw-skills)
 [![Hosts](https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Kimi%20Code%20%7C%20DSH%20%7C%20Copilot%20%7C%20Gemini-8A2BE2.svg)](#install)
 [![Language](https://img.shields.io/badge/lang-%E4%B8%AD%E6%96%87%20%7C%20English-lightgrey.svg)](./README.md)
@@ -55,13 +55,13 @@ Work that does not qualify skips the whole flow. There is no reduced version. Su
 
 ## How the agent works
 
-The whole way of working is compressed into one premise and two governing lines above the nine thinking models.
+The whole way of working is compressed into one premise and two governing lines above the ten thinking models.
 
 The premise is "you are not a human". Human habits are the cheapest way for a human to work: a human reads code and builds models slowly, and can do something else while an experiment runs, so humans run first, fix one failure at a time, and stop once this one spot is fixed. An agent's costs are almost the reverse: reading, inventorying, modeling and deriving are fast; every run makes its whole loop stop and wait; and the later a problem shows up, the more rework it costs. An agent that remembers only the rules falls back on human habits wherever no rule applies; an agent that knows the reasons can work out faster moves on its own. The full argument is in [You are not a human](./skills/single-session-dev-flow/not-human.md) (in Chinese), and every thinking-model skill has a section on the human habit it replaces.
 
 Each model belongs to exactly one governing line.
 
-**Less is more.** Less scope and less output, never less verification: do nothing outside the gap, design one structure once, fix one class of problem once, do not hand off what you can do yourself. It governs split, find the gap, raise the order and hand over.
+**Less is more.** Less scope and less output, never less verification: do nothing outside the gap, design one structure once, fix one class of problem once, do not solve again what is already solved, do not hand off what you can do yourself. It governs split, find the gap, raise the order, borrow and hand over.
 
 **Slow is fast.** Slow where a step cannot be undone or decides many later steps, not everywhere: shape before you write, expose before you advance, right before good, evidence before "done", look it up before you decide. It governs shape, expose early, build, prove and ask.
 
@@ -71,9 +71,9 @@ The premise, the two lines and one sentence for each model are compressed into a
 
 ## What is in the set
 
-![The whole set: 29 skills on two axes. Across is the flow axis with 13 steps: six definition steps that you lead, a handoff phase between them, and seven delivery steps that the agent runs. Down is the thinking axis with nine models: decompose, find the gap, go up an order, shape, expose early, build, prove, hand off, ask, plus one candid friend that speaks to the human. Marks show at which step each model appears. Below are the question each of the 13 steps and the handoff phase answers, the entry and teaching skills, the writing skills, the resident card for your project, and ten bundled scripts.](./assets/map-en.svg)
+![The whole set: 30 skills on two axes. Across is the flow axis with 13 steps: six definition steps that you lead, a handoff phase between them, and seven delivery steps that the agent runs. Down is the thinking axis with ten models: decompose, find the gap, go up an order, borrow, shape, expose early, build, prove, hand off, ask, plus one candid friend that speaks to the human. Marks show at which step each model appears. Below are the question each of the 13 steps and the handoff phase answers, the entry and teaching skills, the writing skills, the resident card for your project, and ten bundled scripts.](./assets/map-en.svg)
 
-The repository is flat: one top entry skill, one flow entry skill, 13 stage skills, one handoff-phase skill, nine cross-cutting thinking-model skills, one candid-friend skill, plus the teaching and writing skills. Stages with custom methods have their text here. Stages that already have a mature method reference skills from pstack, ub-mode and mattpocock/skills instead of copying them.
+The repository is flat: one top entry skill, one flow entry skill, 13 stage skills, one handoff-phase skill, ten cross-cutting thinking-model skills, one candid-friend skill, plus the teaching and writing skills. Stages with custom methods have their text here. Stages that already have a mature method reference skills from pstack, ub-mode and mattpocock/skills instead of copying them.
 
 The definition period is led by you. Each step answers one question, produces one artifact, and that artifact is the input to the next step. The order cannot be skipped. The handoff phase works like the exchange zone in a relay race. The design session runs it while you are present: commit writes this run's spec; size decides how big the run is and whether to split the work into several runs; pass writes the handoff pack, which holds this run only. Passing is a physical condition: a boundary is not defined until the constraints this run depends on are with their owners and have passed review (constraints are the top-level architecture and the context map, specs and the ubiquitous language, formal artifacts, and static checks written as source). After the pass, you can turn your attention away and the main agent drives delivery. When the run comes back, you return to the design session to take it back: you verify it by hand, then the next run is passed.
 
@@ -123,13 +123,14 @@ Implementation itself follows TDD, without over-design or over-optimization, car
 
 ### Thinking models, cross-cutting
 
-The flow axis answers "which step are we at, and what does it produce": the 13 stages above. The thinking axis answers "how do we think while doing this step": the nine thinking models below. The two axes are independent. Any step can need any model, so the models are not stages. Each is a skill that can be loaded on its own at any time, also outside this flow. Type `/think-` to see all nine.
+The flow axis answers "which step are we at, and what does it produce": the 13 stages above. The thinking axis answers "how do we think while doing this step": the ten thinking models below. The two axes are independent. Any step can need any model, so the models are not stages. Each is a skill that can be loaded on its own at any time, also outside this flow. Type `/think-` to see all ten.
 
 | Order | Governing line | Skill | Question it answers | The three actions, in short |
 | --- | --- | --- | --- | --- |
 | Split | Less | [think-orthogonal](./skills/think-orthogonal/SKILL.md) | How do we split this problem space? | Find the quantities that vary independently, each with one owner; cross them into a table and check every cell; design a structure that repeats at larger and smaller scales only once |
 | Find the gap | Less | [think-ought-vs-is](./skills/think-ought-vs-is/SKILL.md) | What is the real work here? | What it should be, what it is now, and the gap between them; the gap is all the work |
 | Raise the order | Less | [think-higher-order](./skills/think-higher-order/SKILL.md) | At which order should this be solved? | Go back to first principles: properties, necessary work, lower bounds, ownership; look at how a quantity changes, not only its value; act at the order that pays most, and climb only with evidence |
+| Borrow | Less | [think-theory-across-fields](./skills/think-theory-across-fields/SKILL.md) | Has someone already solved or proved this elsewhere? | Ask in which discipline or field this is an old problem, and restate it in that field's words; borrow its questions, models or results, and look them up before you invent; use a result as grounds only when its mechanism and premises match, then turn it into one decision, prediction or check |
 | Shape | Slow | [think-model-first](./skills/think-model-first/SKILL.md) | What shape should the code take? | Write states and operations as partial functions and make them total; translate them into a domain model and an object model, then write code |
 | Expose early | Slow | [think-expose-early](./skills/think-expose-early/SKILL.md) | How can a problem show up as early and as cheaply as possible? | List the assumptions that would waste later work; put each at the earliest, cheapest layer that can refute it, and build types, static checks and property tests first; do not run what you can read or compute, and write a prediction before you run |
 | Build | Slow | [think-right-then-well](./skills/think-right-then-well/SKILL.md) | In which order do we build, and what counts as good? | Make it right: pass every acceptance criterion. Then one round to make it well: no new capability, only a better implementation, judged by structure metrics, differential mutation and a taste checklist |
@@ -137,29 +138,29 @@ The flow axis answers "which step are we at, and what does it produce": the 13 s
 | Hand over | Less | [think-closed-loop](./skills/think-closed-loop/SKILL.md) | Who should do this, how big is one piece, and how often do we look? | Every handover loses information, so work that needs much context you cannot write down stays with you; a tight loop is a stable loop; the size of a piece is what the receiver can verify |
 | Ask | Slow | [think-unknowns](./skills/think-unknowns/SKILL.md) | Where the task is silent, on what basis do we decide? | Notice each unknown and sort it: a fact, a convention or a preference. Read and compute facts first and run only when that fails, look up conventions, leave preferences to the human. Let a mind that has not seen your reading read the original text again. For what remains, satisfy both readings or pick the less restrictive one, keep the decision in one place and state it |
 
-The first seven are the natural order of work on one thing. The eighth, the closed loop, is about how the work changes hands: from the human to the main agent, from the main agent to a subagent, and from yourself before context compaction to yourself after it. The ninth is about the places a task does not specify: picking a side does not make an unknown known. Each model skill opens with a section on the human habit it replaces, and ends with one line that says which governing line it belongs to and points back to the entry.
+The first eight are the natural order of work on one thing. The ninth, the closed loop, is about how the work changes hands: from the human to the main agent, from the main agent to a subagent, and from yourself before context compaction to yourself after it. The tenth is about the places a task does not specify: picking a side does not make an unknown known. Each model skill opens with a section on the human habit it replaces, and ends with one line that says which governing line it belongs to and points back to the entry.
 
-The two axes cross into the context map below. "Own" means the stage's output is itself the result of this model. "Slot" means the template has a fixed slot for it, so filling the template does the thinking. "Line" means a fixed pointer line, identical everywhere, sits at the step that needs the model. A blank cell is blank on purpose. The last row is the line in the plan's progress overview that lists the nine skill names; after context compaction the agent reloads them from it. The single source is [design/context-map.json](./design/context-map.json); `check-repo` checks that every cell exists in the repository and that the Chinese README holds the same table.
+The two axes cross into the context map below. "Own" means the stage's output is itself the result of this model. "Slot" means the template has a fixed slot for it, so filling the template does the thinking. "Line" means a fixed pointer line, identical everywhere, sits at the step that needs the model. A blank cell is blank on purpose. The last row is the line in the plan's progress overview that lists the ten skill names; after context compaction the agent reloads them from it. The single source is [design/context-map.json](./design/context-map.json); `check-repo` checks that every cell exists in the repository and that the Chinese README holds the same table.
 
-| Stage | `think-orthogonal` | `think-ought-vs-is` | `think-higher-order` | `think-model-first` | `think-expose-early` | `think-right-then-well` | `think-evidence` | `think-closed-loop` | `think-unknowns` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 Requirements and invariants | Line | Own | Line |  | Slot |  | Line |  | Line |
-| 2 Domain impact | Own | Line | Line |  | Line |  |  |  |  |
-| 3 Research and reuse |  | Own | Line |  | Line |  |  |  |  |
-| 4 Formal guard | Line |  | Line | Own | Slot |  | Own |  |  |
-| 5 Detailed design | Line | Slot | Line | Own | Slot |  | Line | Line | Line |
-| 6 Formal docs |  |  |  |  |  |  |  | Line |  |
-| Handoff phase |  | Line | Line |  | Own |  | Own | Line |  |
-| 7 Plan | Slot |  |  |  | Slot |  |  |  |  |
-| 8 Slice kickoff pack | Line | Slot |  | Slot | Slot | Slot |  | Line | Line |
-| 9 Delegation |  | Slot |  |  | Slot |  | Own | Own | Line |
-| 10 Sentinel review |  | Line | Line |  | Line | Line | Own | Own |  |
-| 11 Slice closeout |  | Line | Line |  | Line | Own | Own |  |  |
-| 12 Reporting |  | Own |  |  |  |  |  | Line |  |
-| 13 Cleanup |  |  | Slot |  |  |  |  |  | Slot |
-| After compaction | Slot | Slot | Slot | Slot | Slot | Slot | Slot | Slot | Slot |
+| Stage | `think-orthogonal` | `think-ought-vs-is` | `think-higher-order` | `think-theory-across-fields` | `think-model-first` | `think-expose-early` | `think-right-then-well` | `think-evidence` | `think-closed-loop` | `think-unknowns` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 Requirements and invariants | Line | Own | Line |  |  | Slot |  | Line |  | Line |
+| 2 Domain impact | Own | Line | Line |  |  | Line |  |  |  |  |
+| 3 Research and reuse |  | Own | Line | Slot |  | Line |  |  |  |  |
+| 4 Formal guard | Line |  | Line | Slot | Own | Slot |  | Own |  |  |
+| 5 Detailed design | Line | Slot | Line | Line | Own | Slot |  | Line | Line | Line |
+| 6 Formal docs |  |  |  |  |  |  |  |  | Line |  |
+| Handoff phase |  | Line | Line |  |  | Own |  | Own | Line |  |
+| 7 Plan | Slot |  |  |  |  | Slot |  |  |  |  |
+| 8 Slice kickoff pack | Line | Slot |  | Line | Slot | Slot | Slot |  | Line | Line |
+| 9 Delegation |  | Slot |  |  |  | Slot |  | Own | Own | Line |
+| 10 Sentinel review |  | Line | Line |  |  | Line | Line | Own | Own |  |
+| 11 Slice closeout |  | Line | Line |  |  | Line | Own | Own |  |  |
+| 12 Reporting |  | Own |  |  |  |  |  |  | Line |  |
+| 13 Cleanup |  |  | Slot |  |  |  |  |  |  | Slot |
+| After compaction | Slot | Slot | Slot | Slot | Slot | Slot | Slot | Slot | Slot | Slot |
 
-When you connect your own project, copy the [resident card](./skills/single-session-dev-flow/resident-card.md) verbatim into the project's always-loaded entry file, for example the root AGENTS.md (the part below the separator): the premise and the two governing lines, then one sentence for each of the nine thinking models and one for the candid friend, each ending with the skill name. Sessions that do not run this flow then see them too. Re-sync that block after each upgrade; the project does not write a second copy by hand. The wording is in `teach-pqw-skills`, under connecting your own project.
+When you connect your own project, copy the [resident card](./skills/single-session-dev-flow/resident-card.md) verbatim into the project's always-loaded entry file, for example the root AGENTS.md (the part below the separator): the premise and the two governing lines, then one sentence for each of the ten thinking models and one for the candid friend, each ending with the skill name. Sessions that do not run this flow then see them too. Re-sync that block after each upgrade; the project does not write a second copy by hand. The wording is in `teach-pqw-skills`, under connecting your own project.
 
 ### Candid friend, cross-cutting on the flow axis
 

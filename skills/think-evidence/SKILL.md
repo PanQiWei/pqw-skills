@@ -27,6 +27,7 @@ description: 思维模型：用确定性证据说话。每个结论带证据或�
 | 读子代理的交回 | 分支头、提交、自己复跑的命令与输出 | 交回里的结论与摘要 | [验收与交回](acceptance.md) |
 | 写一条新测试 | 它在改坏的代码上变红，还原后变绿 | 第一次跑就绿 | [测试与证明](tests-and-proofs.md) |
 | 形式化 | 模型在故意破坏的变体上报错；性质、前提与上界分开写 | 证明工具正常退出 | [测试与证明](tests-and-proofs.md) |
+| 引一条定理、界或别处的模型 | 出处、陈述、前提、现状四样核过；模型的机制逐条对上 | 记得有这么一条；看着像 | [测试与证明](tests-and-proofs.md) |
 | 定位问题 | 只差一个量的两次运行 | 「上次是好的」「构建能过」 | [什么算证据](what-counts.md) |
 | 性能结论 | 计数：读、提交、往返的次数；计时的带次数与波动 | 一次运行；缓存命中的运行；「机器忙」的解释 | [什么算证据](what-counts.md) |
 | 合入前 | 和基线比新增的红为空，起点的红逐条登记 | 「全绿」或「红的都是老问题」一句话 | [验收与交回](acceptance.md) |
@@ -46,6 +47,6 @@ description: 思维模型：用确定性证据说话。每个结论带证据或�
 
 ## 相邻的模型
 
-`think-ought-vs-is`：这件事的工作到底是什么。`think-orthogonal`：这个问题的空间怎么拆。`think-model-first`：代码该长成什么形状。`think-right-then-well`：按什么顺序建，怎样算好。`think-closed-loop`：这件事该由谁做，一次做多大，多久看一次；转出去的结果怎么验，归本模型。`think-unknowns`：没说清的地方，凭什么定。`think-higher-order`：这件事该在哪一阶上解决。`think-expose-early`：问题怎样最早、最便宜地暴露出来；什么时候、在哪一层取证，归它。
+`think-ought-vs-is`：这件事的工作到底是什么。`think-orthogonal`：这个问题的空间怎么拆。`think-model-first`：代码该长成什么形状。`think-right-then-well`：按什么顺序建，怎样算好。`think-closed-loop`：这件事该由谁做，一次做多大，多久看一次；转出去的结果怎么验，归本模型。`think-unknowns`：没说清的地方，凭什么定。`think-higher-order`：这件事该在哪一阶上解决。`think-expose-early`：问题怎样最早、最便宜地暴露出来；什么时候、在哪一层取证，归它。`think-theory-across-fields`：这件事在别处是不是已经有人解过、证过。
 
 主线：慢即是快。回到上层：全部思维模型的表、放在一件事上的次序与整条流的顺序，在入口技能 `single-session-dev-flow`；按场景做事从总入口 `pqw-mode` 进。
