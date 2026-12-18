@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { checkFiles, checkHandoff, checkPlan, checkSpec, handoffHints, hintFiles, planHints, sections, ledgerRows, staleLedger, EXPOSE_FIELDS, LEDGER_TABLE_HEADER, RISK_LINE_PREFIX, RISK_TABLE_HEADER, HANDOFF_ETA_PREFIX, HANDOFF_SECTIONS, KICKOFF_FIELDS, MODEL_SKILLS, MODELS_LINE_PREFIX, OUTLINE_TABLE_HEADER, PLAN_SECTIONS, TOKEN_COLUMN, SPEC_SECTIONS, WINDOW_LINE_PREFIX, WINDOW_RE } from "../skills/spec-and-plan/scripts/lib/check-plan.mjs";
+import { checkFiles, checkHandoff, checkPlan, checkSpec, handoffHints, hintFiles, planHints, sections, ledgerRows, staleLedger, EXPOSE_FIELDS, FINDINGS_TABLE_HEADER, LEDGER_TABLE_HEADER, RISK_LINE_PREFIX, RISK_TABLE_HEADER, HANDOFF_ETA_PREFIX, HANDOFF_SECTIONS, KICKOFF_FIELDS, MODEL_SKILLS, MODELS_LINE_PREFIX, OUTLINE_TABLE_HEADER, PLAN_SECTIONS, TOKEN_COLUMN, SPEC_SECTIONS, WINDOW_LINE_PREFIX, WINDOW_RE } from "../skills/spec-and-plan/scripts/lib/check-plan.mjs";
 
 const SCRIPT = new URL("../skills/spec-and-plan/scripts/check-plan.mjs", import.meta.url).pathname;
 const TEMPLATE = new URL("../skills/spec-and-plan/plan-template.md", import.meta.url).pathname;
@@ -100,7 +100,7 @@ const GOOD_PLAN = `# 示例 交付计划（revision 1）
 
 ## 圈外发现
 
-| 时刻 | 位置 | 现象 | 证据 | 挡住的验收（无或编号） | 处置（记录 / 绕法 / 停切片 NN） |
+| 时刻 | 位置 | 现象 | 机理与证据 | 挡住的验收（无或编号） | 处置（记录 / 顺手修 提交号 / 绕法 / 停切片 NN） |
 | --- | --- | --- | --- | --- | --- |
 
 ## 顺序与并行
@@ -229,10 +229,13 @@ test("责任分级：spec 缺这一节、表里没有重点行、重点行没有
 });
 
 test("圈外发现：plan 缺这一节报一处，消息写明加什么；节顺序要在切片与顺序与并行之间", () => {
-  assert.deepEqual(checkPlan(GOOD_PLAN.replace("## 圈外发现", "## 别的发现")).map((d) => d.message), ["缺节「## 圈外发现」：在「## 顺序与并行」之前加一张表，表头「| 时刻 | 位置 | 现象 | 证据 | 挡住的验收（无或编号） | 处置（记录 / 绕法 / 停切片 NN） |」，格式见 plan 模板"]);
+  assert.deepEqual(checkPlan(GOOD_PLAN.replace("## 圈外发现", "## 别的发现")).map((d) => d.message), ["缺节「## 圈外发现」：在「## 顺序与并行」之前加一张表，表头「| 时刻 | 位置 | 现象 | 机理与证据 | 挡住的验收（无或编号） | 处置（记录 / 顺手修 提交号 / 绕法 / 停切片 NN） |」，格式见 plan 模板"]);
   const moved = GOOD_PLAN.replace(/## 圈外发现\n\n\| 时刻.*\n\| ---.*\n\n/, "").replace("## 一程交付声明", "## 圈外发现\n\n## 一程交付声明");
   assert.deepEqual(checkPlan(moved).map((d) => d.message), ["节「## 顺序与并行」应在「## 圈外发现」之后"]);
   assert.deepEqual(checkPlan(GOOD_PLAN.replace("## 圈外发现", "## 圈外发现（处置按入口的规则）")), [], "标题后可带括号说明");
+  assert.ok(readFileSync(TEMPLATE, "utf8").split("\n").includes(FINDINGS_TABLE_HEADER), "plan 模板的表头与缺节消息里的是同一份");
+  const oldHeader = "| 时刻 | 位置 | 现象 | 证据 | 挡住的验收（无或编号） | 处置（记录 / 绕法 / 停切片 NN） |";
+  assert.deepEqual(checkPlan(GOOD_PLAN.replace(FINDINGS_TABLE_HEADER, oldHeader)), [], "0.37.0 以前的表头照样认，在途的 plan 不用改");
 });
 
 test("交接信息包：边界缺责任分级表报一处，行号指向边界节；表在别的节里不算", () => {

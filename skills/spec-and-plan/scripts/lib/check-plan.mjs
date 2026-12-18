@@ -7,7 +7,7 @@ export const PLAN_SECTIONS = ["进度总览", "一程目标与前后差别", "�
 export const SPEC_SECTIONS = ["Problem Statement", "Solution", "依据与已定事项", "验收标准", "不变式对照", "原则与约束", "User Stories", "Implementation Decisions", "Testing Decisions", "责任分级"];
 /** spec「责任分级」与交接信息包「边界」里那张表的表头；哨兵按它的重点、次要、连带三行取路径。 */
 export const SCOPE_TABLE_HEADER = "| 级别 | 成员与路径（反引号括起，可多个） | 本程对它做什么 |";
-export const FINDINGS_TABLE_HEADER = "| 时刻 | 位置 | 现象 | 证据 | 挡住的验收（无或编号） | 处置（记录 / 绕法 / 停切片 NN） |";
+export const FINDINGS_TABLE_HEADER = "| 时刻 | 位置 | 现象 | 机理与证据 | 挡住的验收（无或编号） | 处置（记录 / 顺手修 提交号 / 绕法 / 停切片 NN） |";
 /** 缺节时补一句加什么：只给责任分级接通的两节，其余节的名字已经说清。 */
 const SECTION_HINTS = {
   责任分级: `在「## Out of Scope」之前加一张表，表头「${SCOPE_TABLE_HEADER}」，行为重点、次要、连带，格式见 spec 模板`,
