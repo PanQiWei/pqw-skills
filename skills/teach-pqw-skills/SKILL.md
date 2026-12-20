@@ -93,7 +93,7 @@ description: 教人用 pqw-skills：讲这条流的心智模型、哲学与协�
 | 文档写作规则（项目自己的写作规范；没填用 `clear-writing` 自带的缺省规则） | `clear-writing` |
 | 三层正式文档的位置（约束类文档放哪：顶层架构与上下文图、各领域的规格、产品规则。槽位名沿用） | `formal-docs-landing` |
 | 统一语言与领域对象的位置 | `requirement-and-invariants`、`domain-impact-analysis` |
-| 形式化工具链与声明边界 | `formal-guard` |
+| 形式化工具链与声明边界（含设计级模型检查器与源码级模型检查命令） | `formal-guard`、`slice-closeout` |
 | spec 与 plan 的项目模板 | `spec-and-plan` |
 | 项目专有的清理项 | `cleanup` |
 | 验收处（接受者读证据的地方，例如工单评论；没填为本程目录） | `cleanup` |

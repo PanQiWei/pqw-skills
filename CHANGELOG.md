@@ -2,6 +2,20 @@
 
 每一版一节，写法见 [DEVELOPMENT.md 的「发版」](./DEVELOPMENT.md#发版)。「细节」之前的部分就是 GitHub Release 的正文。
 
+## 0.38.0 · 源码级有界模型检查纳入便宜层与切片收口
+
+Source-level bounded model checking (such as `tla-ts` directly importing pure state-machine code) is now part of the cheap verification tier in `think-expose-early`, `formal-guard`, `slice-closeout`, and `pqw-mode`.
+
+**要你动手的：** 不用，直接升级。项目若已接入源码级模型检查器，可在现有接入槽位「形式化工具链与声明边界」里登记对应命令。
+**接入约定：** version 5，没变。常驻卡片、槽位名与交接信息包的节都没动。
+
+### 变了什么
+
+- **`think-expose-early` 的层次页**：第 3 层模型检查拆分为 3a 设计级（独立协议模型，写代码前证设计无坏顺序）与 3b 源码级（直接导入纯状态机源码或最小跨 `await` 模型，秒级穷举操作序列与重入）；项目已登记源码级检查器时可直接落第 3 层，不等人确认。
+- **`formal-guard`**：把已登记的源码级模型检查归入便宜档，碰到状态机或跨 `await` 临界区即可执行；明确直导源码且秒级跑完、带负对照的模型沉淀为常跑守护，而涉及 I/O 的手工跨 `await` 抽象模型在反例回放到真实单测后即清理，防止模型与实现漂移。
+- **`slice-closeout`**：第 2 步核不变式时，若本切片改了状态转移、租赁/配额/锁生命周期、共享状态上的 `await` 边界，或同类竞态第二次出现，且项目已登记源码级模型检查器，就顺手跑该成员的源码级模型检查，反例转先红后绿的真实单测。
+- **`pqw-mode` 与 `teach-pqw-skills`**：「碰到状态与操作」的叠加条件补入源码级有界模型检查；接入槽位「形式化工具链与声明边界」的说明标明同时承接设计级与源码级模型检查命令，并由 `slice-closeout` 消费。
+
 ## 0.37.0 · 圈外的问题，小的顺手修
 
 Agents now find the cause of an out-of-scope problem first and fix it in passing, in a separate commit, when the fix is small or pays off and does not slow the run.
